@@ -1,0 +1,51 @@
+test_binary64_exact_capture (test_wrapper.BridgeTests.test_binary64_exact_capture) ... ok
+test_binary64_zero_bit_polarity (test_wrapper.BridgeTests.test_binary64_zero_bit_polarity) ... ok
+test_empty_ledger_genesis (test_wrapper.BridgeTests.test_empty_ledger_genesis) ... ok
+test_exact_export (test_wrapper.BridgeTests.test_exact_export) ... ok
+test_export_overflow (test_wrapper.BridgeTests.test_export_overflow) ... ok
+test_export_refusal_and_override (test_wrapper.BridgeTests.test_export_refusal_and_override) ... ok
+test_export_small_underflow (test_wrapper.BridgeTests.test_export_small_underflow) ... ok
+test_ledger_detects_tamper (test_wrapper.BridgeTests.test_ledger_detects_tamper) ... ok
+test_ledger_incomplete_refused (test_wrapper.BridgeTests.test_ledger_incomplete_refused) ... ok
+test_ledger_lock (test_wrapper.BridgeTests.test_ledger_lock) ... ok
+test_macro_roundtrip_and_record (test_wrapper.BridgeTests.test_macro_roundtrip_and_record) ... ok
+test_nonfinite_rejected (test_wrapper.BridgeTests.test_nonfinite_rejected) ... ok
+test_observer_does_not_mute_exception (test_wrapper.BridgeTests.test_observer_does_not_mute_exception) ... ok
+test_observer_ledger_failure_does_not_disrupt (test_wrapper.BridgeTests.test_observer_ledger_failure_does_not_disrupt) ... ok
+test_observer_original_float_unchanged (test_wrapper.BridgeTests.test_observer_original_float_unchanged) ... ok
+test_refusal_export_logged (test_wrapper.BridgeTests.test_refusal_export_logged) ... ok
+test_serialization_rejects_nonfinite_numbers (test_wrapper.ByteProvenanceTests.test_serialization_rejects_nonfinite_numbers) ... ok
+test_white_space_change_detected (test_wrapper.ByteProvenanceTests.test_white_space_change_detected) ... ok
+test_arithmetic (test_wrapper.ExactTests.test_arithmetic) ... ok
+test_boolean_not_integer_payload (test_wrapper.ExactTests.test_boolean_not_integer_payload) ... ok
+test_den_zero_and_wrong_order (test_wrapper.ExactTests.test_den_zero_and_wrong_order) ... ok
+test_farey_parent_preservation (test_wrapper.ExactTests.test_farey_parent_preservation) ... ok
+test_farey_tree_order (test_wrapper.ExactTests.test_farey_tree_order) ... ok
+test_mediant_dress_must_remain (test_wrapper.ExactTests.test_mediant_dress_must_remain) ... ok
+test_negative_scaled_remainder (test_wrapper.ExactTests.test_negative_scaled_remainder) ... ok
+test_parses (test_wrapper.ExactTests.test_parses) ... ok
+test_power10_no_scale_loss (test_wrapper.ExactTests.test_power10_no_scale_loss) ... ok
+test_ratio_equality_cross (test_wrapper.ExactTests.test_ratio_equality_cross) ... ok
+test_refusal_inputs (test_wrapper.ExactTests.test_refusal_inputs) ... ok
+test_scaled_remainder (test_wrapper.ExactTests.test_scaled_remainder) ... ok
+test_unit_mismatch (test_wrapper.ExactTests.test_unit_mismatch) ... ok
+test_4d_symplectic (test_wrapper.MatrixTests.test_4d_symplectic) ... ok
+test_4d_trap_refuses_symplectic (test_wrapper.MatrixTests.test_4d_trap_refuses_symplectic) ... ok
+test_det_2_refused (test_wrapper.MatrixTests.test_det_2_refused) ... ok
+test_det_basics (test_wrapper.MatrixTests.test_det_basics) ... ok
+test_large_integers (test_wrapper.MatrixTests.test_large_integers) ... ok
+test_matrix_inverse (test_wrapper.MatrixTests.test_matrix_inverse) ... ok
+test_matrix_size_and_types (test_wrapper.MatrixTests.test_matrix_size_and_types) ... ok
+test_mirror_named (test_wrapper.MatrixTests.test_mirror_named) ... ok
+test_random_unimodular_2d (test_wrapper.MatrixTests.test_random_unimodular_2d) ... ok
+test_sybit_round_trip (test_wrapper.MatrixTests.test_sybit_round_trip) ... ok
+test_admission_refusal_ledger_and_checkpoint (test_wrapper.PatternAndAdmissionTests.test_admission_refusal_ledger_and_checkpoint) ... ok
+test_bareiss_random_against_permutation_expansion (test_wrapper.PatternAndAdmissionTests.test_bareiss_random_against_permutation_expansion) ... ok
+test_digit_root_cycles (test_wrapper.PatternAndAdmissionTests.test_digit_root_cycles) ... ok
+test_integer_ladders (test_wrapper.PatternAndAdmissionTests.test_integer_ladders) ... ok
+test_rejected_3_6_9_zero (test_wrapper.PatternAndAdmissionTests.test_rejected_3_6_9_zero) ... ok
+
+----------------------------------------------------------------------
+Ran 46 tests in 0.056s
+
+OK

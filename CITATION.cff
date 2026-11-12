@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "SYMBIT — True Jacobian, Omega Reversible: Integer Symplectic Conservation, with the Legacy Macro Wrapper"
+abstract: >-
+  The runnable code of the DEQGT Symbit census: individually executed
+  integer symplectic Jacobians with each seat's Omega residual read at
+  0:1 and each inverse run home at 0:1, under a two-layer seal
+  (SHA-256 append-only chain + Delta-512 reversible fold).
+authors:
+  - family-names: "Simmons"
+    given-names: "Hans Lee"
+license: Apache-2.0
+date-released: 2026-11-12
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24122440"
+    description: "The census-priority claim dossier deposit (this version)"
+  - type: doi
+    value: "10.5281/zenodo.24122439"
+    description: "The census-priority claim dossier deposit (concept DOI, all versions)"
+repository-code: "https://github.com/Munky213/deqgt-symbit-census"
+keywords:
+  - exact integer arithmetic
+  - symplectic maps
+  - reversible computation
+  - census
+  - SHA-256 chain
+  - Delta-512

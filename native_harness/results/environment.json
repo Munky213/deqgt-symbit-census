@@ -1,0 +1,8 @@
+{
+  "python": "3.12.14 (main, Aug 25 2026, 14:00:49) [Clang 22.1.3 ]",
+  "platform": "Linux-6.18.57-x86_64-with-glibc2.39",
+  "powershell": null,
+  "original_archive_sha256": "a1c7b26f02152eb120b70c06f160a54352e05832903c0731e3063a72ee42ae02",
+  "original_archive_library_id": "libfile_67c2666a292c819195439b427f0b465a",
+  "archive_payloads_byte_identical_after_run": 26
+}

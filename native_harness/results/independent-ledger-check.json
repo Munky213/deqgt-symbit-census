@@ -1,0 +1,22 @@
+[
+  {
+    "path": "demo-ledger.jsonl",
+    "entries": 5,
+    "head": "e8eb96b721ec7041bcad191b0b42410905bd226e9f22583b95efe6851f749a2b"
+  },
+  {
+    "path": "native-d10.jsonl",
+    "entries": 102,
+    "head": "02f33db84a0c67f23d756c71b79723ea719d4c5e6612e9d8908709753c98d082"
+  },
+  {
+    "path": "native-d3.jsonl",
+    "entries": 102,
+    "head": "60201ea2b5f3e3cf86f81521c494123bc98c8f4aaf5c64b7d7c607474d83ae5e"
+  },
+  {
+    "path": "native-d7.jsonl",
+    "entries": 102,
+    "head": "bd5d8862c9858fa6c3597760b7846be3a367f16a6c0116c6ae100d4007a824e2"
+  }
+]

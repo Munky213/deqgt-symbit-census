@@ -1,0 +1,16 @@
+Application: DEQGT Symbit Macro Wrapper
+Version: 0.1.0 (review-only)
+Verification date: 2026-10-31
+Verified interpreter: CPython 3.13.5
+Verified OS: Linux x86_64, kernel 6.18.57
+Intended interpreter: Python >=3.10
+Runtime dependencies: Python standard library only
+SHA-256 engine: hashlib via interpreter/system crypto
+Process model: local, single writer, single-process-file-lock sidecar
+Test entry: python -m unittest discover -s tests -v
+Observed test count: 46:46 PASS
+Live CNC hardware: NOT TESTED
+Windows PowerShell 7 launcher: PROVIDED, NOT EXECUTED in this environment
+External legacy APIs: NOT INTEGRATED
+GitHub / Zenodo published release: NO
+Licensing / publication: OPEN

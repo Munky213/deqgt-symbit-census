@@ -1,0 +1,79 @@
+== bench_core ==
+=== SEAT 1: CUBE MAP ===
+Face U: computed sum 31, computed root 4; printed sum 32, printed root 5 -> FAIL
+Face D: computed sum 571, computed root 4; printed sum 571, printed root 4 -> PASS
+Face F: computed sum 105, computed root 6; printed sum 105, printed root 6 -> PASS
+Face B: computed sum 335, computed root 2; printed sum 335, printed root 2 -> PASS
+Face L: computed sum 182, computed root 2; printed sum 182, printed root 2 -> PASS
+Face R: computed sum 329, computed root 5; printed sum 329, printed root 5 -> PASS
+Sticker census: 54 total (centers 6, corner stickers 24, edge stickers 24)
+Corner pieces: 8 distinct, each on exactly 3 faces with one value: PASS
+Edge pieces: 12 distinct, each on exactly 2 faces with one value: PASS
+Corner value set: [1, 2, 4, 8, 16, 32, 64, 128]; powers of 2 from 2^0 to 2^7: True
+Fibonacci set as printed F(1)..F(12): True; edge values all inside the Fibonacci set: True
+Per-sticker printed digital roots checked: 20; mismatches: none
+Centers: {'U': 9, 'D': 9, 'F': 6, 'B': 6, 'L': 3, 'R': 3}; axial seats Z(U,D)=9:1, Y(F,B)=6:1, X(L,R)=3:1 as printed: True
+
+=== SEAT 2: OPERATORS ===
+T(n,m)=n*m alone: collision found ((1, 2), (2, 1), 2) -> NOT injective as a map on pairs [D]
+Exercise 1 by execution: k=210, E(n)={2: 1, 3: 1} -> n=6, E(m)={5: 1, 7: 1}, m=35; check n*m=210 -> PASS
+H(n,m)=n^2+m^2 alone: collisions on n<=m<=30: [((1, 8), (4, 7), 65), ((1, 7), (5, 5), 50), ((2, 11), (5, 10), 125), ((2, 9), (6, 7), 85)] (count 78) -> NOT injective [D]
+H extended by the tagged component (H, E(n^2)) -> m recovered exactly for all n,m in 1..20: PASS
+L(n,m)=n^2-m^2 alone on 1<=m<=n<=40: collisions [((1, 1), (2, 2), 0), ((1, 1), (3, 3), 0), ((1, 1), (4, 4), 0), ((1, 1), (5, 5), 0)] (count 290) -> NOT injective [D]
+L reconstruction from (L, n, theta) AND from (L, n) alone on the stated domain, all 1<=m<=n<=40 incl. n=m (L=0, theta=0): PASS
+M(n)=n self-inverse and I_theta parity flip self-inverse: PASS by definition check on 1..1000: True
+
+=== SEAT 5: EXERCISES / SMALL SEATS ===
+Exercise 2: det [[2,3],[4,1]] = -10; printed -10: PASS
+Exercise 3: E = 10 * 3^2 = 90; factorize(90) = {2: 1, 3: 2, 5: 1}; printed {2:1, 3:2, 5:1}: PASS
+Janus frame: 40 ticks x 25 ns = 1000 ns; printed 1000:1 ns: PASS
+Mossbauer dress: 72:5 as a ratio = 72/5 keV; 144:10 reduces to 72:5: True
+
+== handin python as printed ==
+{"digest_mapping":{"0":"O"},"id":"MOSSGENESIS1","notes":"DEQGT Integer Exact Reference Engine","prev_hash":"","quantization":"1:1","sha256":"DRTEA6G65TAMMWQNOOS5BOFFO574G6MSPUGXXK2MOJERLMRGIAKA","type":"genesis"}
+{"V":1000,"det_Q":-1,"exponent_vector":{"157":1,"2":4,"3":4,"37":1,"5":3},"id":"MOSS11618A000001","inverse_op":"H_v_inv","operator":"H_v","orientation_deg":161,"prev_hash":"DRTEA6G65TAMMWQNOOS5BOFFO574G6MSPUGXXK2MOJERLMRGIAKA","rho":11618,"sha256":"AI765U4XC7YQBFPHYBJOGZ3F32YOIOP56QRNBLTCLIGF2BOIEEJA","type":"visviva_event","v":9}
+det_Q = -1
+factorize(11618*1000*81) = {2: 4, 3: 4, 5: 3, 37: 1, 157: 1}
+
+== bareiss stress ==
+bareiss stress: 829 pass, 79 fail, 908 total
+FAIL matrix [[0, 1], [1, 0]] printed code: 1 exact: -1
+FAIL matrix [[0, 0, 1], [0, 1, 0], [1, 0, 0]] printed code: 1 exact: -1
+FAIL matrix [[0, 2, 1], [1, 0, 3], [2, 1, 0]] printed code: -13 exact: 13
+FAIL matrix [[0, -2], [4, 5]] printed code: -8 exact: 8
+FAIL matrix [[0, -1], [-3, -4]] printed code: 3 exact: -3
+FAIL matrix [[0, 1], [1, -3]] printed code: 1 exact: -1
+FAIL matrix [[0, -6], [-4, 0]] printed code: 24 exact: -24
+FAIL matrix [[0, -4], [4, 4]] printed code: -16 exact: 16
+fails that are exactly the negative of the true determinant: 79 of 79
+
+== base32 and L ==
+=== BASE32 SEAT ===
+RFC4648 base32 alphabet observed over 2000 digests: 234567=ABCDEFGHIJKLMNOPQRSTUVWXYZ
+Can the printed encoder ever emit '0'? '0' in alphabet: False
+DIGIT_MAP replaces '0'->'O'; 'O' already in alphabet natively: True
+Crockford alphabet excludes I,L,O,U; observed alphabet == Crockford data chars: False
+Observed chars forbidden by Crockford: ['I', 'L', 'O', 'U']
+Sample digest contains letters I or L (Crockford-forbidden): True FVYRMQVXE2YEIALCPSU7XLBS6XEFGD5RSA6MJWYCEWDRPEQ2JCAQ====
+
+=== L NONZERO COLLISIONS (refined) ===
+nonzero collisions on 1<=m<n<=40: 251 first: [((5, 1), (7, 5), 24), ((7, 1), (8, 4), 48), ((4, 1), (8, 7), 15)]
+T distinct-pair collision: (2,6) and (3,4) both -> 12 12
+
+== CA ==
+=== READING A: all 9 anchors, row-major order from (0,0) [even-cycle dress] ===
+A-even: bijective over 512 states: True; R^-1(R(S))==S for all S (CCW reverse-order inverse): True; fixed points: 64
+=== READING A': all 9 anchors, row-major order from (1,1) [odd-cycle dress] ===
+A-odd: bijective over 512 states: True; R^-1(R(S))==S for all S (CCW reverse-order inverse): True; fixed points: 64
+=== READING A'': full cycle = odd after even ===
+composed pair bijective: True
+=== READING B: 4 anchors at spacing 2: (0,0),(0,2),(2,0),(2,2) ===
+B: bijective over 512 states: True; R^-1(R(S))==S for all S (CCW reverse-order inverse): True; fixed points: 8
+=== READING C: simultaneous application from one snapshot ===
+states where covering blocks disagree on a shared cell: 510 of 512 -> simultaneous reading is not a function on those states
+states whose successor differs between the two anchor orders: 504 of 512 -> the successor depends on an order the protocol does not state
+S0 = 0b011010001 = 209 ; Reading A-even successor: 353
+
+== cpp ==
+Janus S1000 Bareiss Det: -1
+Swap probe [[0,1],[1,0]] printed kernel: 1 (exact -1)

@@ -1,0 +1,5 @@
+same legacy output: True
+captured exact pair: 1:10
+symbit inverse: 113,226
+export residual: 1:180143985094819840
+ledger: {'ok': True, 'count': 5, 'head': 'cf3023e08e8cdc0f439d2a4831105056f9c3b438bb48f10d962723ad26523e61'}

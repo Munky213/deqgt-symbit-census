@@ -1,0 +1,92 @@
+== fixed_face_check ==
+Face U: recomputed sum 31, recomputed root 4; corrected table sum 31, root 4 -> PASS
+Face D: recomputed sum 571, recomputed root 4; corrected table sum 571, root 4 -> PASS
+Face F: recomputed sum 105, recomputed root 6; corrected table sum 105, root 6 -> PASS
+Face B: recomputed sum 335, recomputed root 2; corrected table sum 335, root 2 -> PASS
+Face L: recomputed sum 182, recomputed root 2; corrected table sum 182, root 2 -> PASS
+Face R: recomputed sum 329, recomputed root 5; corrected table sum 329, root 5 -> PASS
+Face U spelled out: 9 + (4 + 8 + 2 + 1) + (2 + 1 + 3 + 1) = 31; digital root 4; old printed sum 32, old printed root 5
+sticker census: 54 (6 centers + 24 corner stickers + 24 edge stickers)
+corner pieces consistent (3 faces, one value each): PASS
+edge pieces consistent (2 faces, one value each): PASS
+
+== fixed_python_reference (main) ==
+det_Q = -1
+factorize(11618*1000*81) = {2: 4, 3: 4, 5: 3, 37: 1, 157: 1}
+748J3ZQEC3BRFTGK67AJYKSTTR2ERORTG7QZP1SZFBF9FBCYOEMO
+YB3HBE7W5GOWDRVZ4PRAXCYED4EHFRRFMNZ14YXG7N4F1TJTS4TG
+
+== fixed_bareiss_stress ==
+fixed bareiss stress: 908 pass, 0 fail, 908 total
+fails that are exactly the negative of the true determinant: 0 of 0
+target [[0, 1], [1, 0]] fixed: -1 exact: -1
+target [[0, 0, 1], [0, 1, 0], [1, 0, 0]] fixed: -1 exact: -1
+target [[1, 2, 3], [2, 4, 6], [1, 1, 1]] fixed: 0 exact: 0
+target [[0, 2, 1], [1, 0, 3], [2, 1, 0]] fixed: 13 exact: 13
+target [[2, 3], [4, 1]] fixed: -10 exact: -10
+target [[1, 1], [1, 0]] fixed: -1 exact: -1
+
+== fixed_base32_check ==
+digests examined: 2000
+Crockford alphabet carried by the fixed encoder: 0123456789ABCDEFGHJKMNPQRSTVWXYZ
+raw Crockford characters observed: 0123456789ABCDEFGHJKMNPQRSTVWXYZ
+outputs matching encode-then-substitute: True
+outputs in which the 0 -> O substitution fires: 1793
+zero characters substituted in total: 4197
+'O' characters in shipped output: 4197
+every shipped O is a substituted zero: True
+'0' characters in shipped output: 0
+'I' characters in shipped output: 0
+'L' characters in shipped output: 0
+'U' characters in shipped output: 0
+shipped characters observed: 123456789ABCDEFGHJKMNOPQRSTVWXYZ
+digest length in characters: 52
+
+== fixed_ca_check ==
+even anchors: [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)]
+odd anchors: [(1, 1), (1, 2), (1, 0), (2, 1), (2, 2), (2, 0), (0, 1), (0, 2), (0, 0)]
+even step (0,0) row-major, CCW: bijective over 512 states: True; R^-1(R(S)) == S for all S: True; fixed points: 64
+odd step (1,1) row-major, CW: bijective over 512 states: True; R^-1(R(S)) == S for all S: True; fixed points: 64
+full cycle (odd after even): bijective over 512 states: True; R^-1(R(S)) == S for all S: True; fixed points: 8
+S0 = 0b011010001 = 209 ; even successor: 353 ; full-cycle successor: 332
+
+== mad_reconstruction_attempt ==
+inputs: eps = 2220446049250313/10000000000000000000000000000000 ; kappa = 50 ; lambda_max = 9
+outputs: r* = 9/2000000 ; delta_num = 707/10000000000000000000 ; delta_thermo = 293/10000000000000000000
+
+direct ratios (what one output costs against one input):
+r* / eps = 45000000000000000000000000/2220446049250313
+delta_num / eps = 7000000000000/21984614349013
+delta_thermo / eps = 293000000000000/2220446049250313
+delta_thermo / delta_num = 293/707
+
+elementary product candidates:
+eps * kappa = 2220446049250313/200000000000000000000000000000 -> equals no output
+eps * lambda = 19984014443252817/10000000000000000000000000000000 -> equals no output
+eps * kappa * lambda = 19984014443252817/200000000000000000000000000000 -> equals no output
+eps / kappa = 2220446049250313/500000000000000000000000000000000 -> equals no output
+eps / lambda = 2220446049250313/90000000000000000000000000000000 -> equals no output
+eps^2 * kappa * lambda = 44373425918681910823103975381721/2000000000000000000000000000000000000000000000000000000000000 -> equals no output
+
+verdict: no elementary product or ratio of the printed inputs lands on
+any printed output, and the two near echoes on file (delta_num against
+eps near the reciprocal-pi seat; delta_thermo against delta_num near
+the sqrt(2) - 1 seat) are not equalities. The chain does not close
+uniquely: the three outputs stand ASSERTED - NO DERIVATION IN THE RECORD.
+
+== fixed_cpp_kernel ==
+Janus S1000 fixed Bareiss Det Q: -1
+Swap probe [[0,1],[1,0]] fixed kernel: -1 (exact -1)
+Swap probe [[0,2,1],[1,0,3],[2,1,0]] fixed kernel: 13 (exact 13)
+
+== document listing execution ==
+The corrected document's own Python listing (section 8.1), extracted from
+CORRECTED_FRAMEWORK.md and executed: Bareiss swap probes exact (-1, -1);
+digest dress clean (no 0, I, L, U); AuditLedger genesis and visviva events
+emit and chain.
+
+== fog scan ==
+fog_scan.py on CORRECTED_FRAMEWORK.md: 1 flag - "decay" x 1.
+Judged: the flag is the published paper title "Experimental Test of Parity
+Conservation in Beta Decay" (Wu et al. 1957) inside the reference list - a
+labelled exhibit in a source's own title, not desk voice. It stands.
