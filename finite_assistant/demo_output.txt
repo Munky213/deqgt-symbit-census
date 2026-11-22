@@ -1,0 +1,32 @@
+========================================================================
+CASE A -- THE LOOP CASE: one temperature, two states, history decides
+========================================================================
+both cells stand at 338:1 K, inside the 6:1 K loop:
+  the heated cell holds phase R -- it remembers heating
+  the cooled cell holds phase M1 -- it remembers cooling
+memory is the gap between the seats, and the history is counted:
+  heated history: {'drives': 2, 'holds': 1, 'up_switches': 1, 'down_switches': 0}
+  cooled history: {'drives': 2, 'holds': 1, 'up_switches': 0, 'down_switches': 1}
+three full cycles: residual 0:1 each; switches 3 up, 3 down; phase home at M1
+
+========================================================================
+CASE B -- THE LEDGER CASE: the finite demon pays for every act
+========================================================================
+one assistant cycle ran at residual 0:1; both memory resets booked
+ledger audit: residual 0:1 bits over 4 acts; faux-erased 2 bits
+Landauer price of the two resets, exact enclosure in joules:
+  lower 110261467062913392201020545507:17457059306650507723854492187500000000000000000000
+  upper 169361613408634973417560200079427:26814043095015179863840500000000000000000000000000000
+1:4 act=observe the cell kind=observe bits=1:1 debit=1:1 credit=1:1 price=-
+2:4 act=sort metal from insulator kind=sort bits=1:1 debit=1:1 credit=1:1 price=-
+3:4 act=memory reset at switch up kind=faux-erase bits=1:1 debit=1:1 credit=1:1 price=[110261467062913392201020545507:32004608728859264160399902343750000000000000000000, 169361613408634973417560200079427:49159079007527829750374250000000000000000000000000000] J
+4:4 act=memory reset at switch down kind=faux-erase bits=1:1 debit=1:1 credit=1:1 price=[110261467062913392201020545507:38405530474631116992479882812500000000000000000000, 169361613408634973417560200079427:58990894809033395700449100000000000000000000000000000] J
+
+========================================================================
+CASE C -- THE REFUSAL CASE: what the assistant will not compute
+========================================================================
+a float temperature: refused at intake -- float intake refused: the float is a binary specimen, not the count it spells; stage the count as a pair or a ratio
+an unpriced sort: refused by the ledger -- act 'sort for free' offered with no price in bits; no free sorting
+the same count in decimal dress: staged as the exact pair 34115 : 10^2, admitted, and the cell switched at the seat it crossed
+
+ALL CASES PASS -- the loop remembers, the ledger balances, the refusals stand.

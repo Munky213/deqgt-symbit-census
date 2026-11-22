@@ -56,6 +56,7 @@ ratios are written N:D, and no decimal stands in the desk's own voice.
 | `framework_corrected/` | The same day's corrected reference set, closing the Bareiss stress at 908:908, with its sealed output. |
 | `gnomon/` | `desk_execution.py` — the earliest qualifying entry's own execution (Ω reads and inverse runs for the named matrices), with its sealed output. |
 | `macrowrapper/` | The DEQGT Legacy Macro Wrapper for IEEE-754 systems and its demo. |
+| `finite_assistant/` | The Finite Assistant (staged 2026-11-21, for the JOSS submission): the VO2 hysteresis loop as a counted state machine, and Maxwell's demon made finite — a cost ledger in exact arithmetic, every act priced, balance residual 0:1. Its suite stands at 29:29 tests. |
 | `merkle_root.py` | The set anchor tool: SHA-256 Merkle root over a named file set (rule on its face). |
 | `POPULATION.md` | The census populations, stated precisely, with the dedup rule. |
 | `RECONCILIATION.md` | The September–October reconciliation note, at the size the record carries. |
@@ -94,6 +95,10 @@ python3 -B -m deqgt_symbit demo --ledger ../../results/demo-ledger.jsonl
 
 # the macro wrapper demo
 python3 macrowrapper/demo_run.py
+
+# the finite assistant: VO2 hysteresis + demon cost ledger (29 tests)
+python3 -m unittest discover -s finite_assistant
+python3 finite_assistant/demo_run.py
 ```
 
 `RELEASE_RUN.md` records what these runs returned at the release:
@@ -122,7 +127,7 @@ computed by `merkle_root.py`, excluding `README.md` and
 `RELEASE_RUN.md` (the two files that print the anchor — a file cannot
 hash its own printed hash):
 
-**`2a53b2aa21b0a732f985b00c536274441157925348b36a079c958e4f1cdbc10e`**
+**`4cdd377285562451e2a2b564473430367c77ba2d4403c09b7f0ea3edc9ddb0eb`**
 
 The root proves set membership of retained bytes at that state; it
 does not prove the set is whole (completeness is counted separately),

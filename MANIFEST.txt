@@ -7,6 +7,12 @@ README.md
 RECONCILIATION.md
 RELEASE_RUN.md
 delta512_vectors.json
+finite_assistant/.gitignore
+finite_assistant/README.md
+finite_assistant/demo_output.txt
+finite_assistant/demo_run.py
+finite_assistant/finite_assistant.py
+finite_assistant/test_finite_assistant.py
 framework_benchmark/BENCH_OUTPUT.txt
 framework_benchmark/bench_bareiss_stress.py
 framework_benchmark/bench_base32_and_L.py
