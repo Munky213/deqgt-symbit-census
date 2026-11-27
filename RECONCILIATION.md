@@ -26,7 +26,7 @@ seal, and graded it on its own files alone:
   level: both archives' internal manifests verified entry by entry
   (17:17 and 29:29 hashes matched), the embedded original Symbit
   archive's manifest 25:25, and the four ledger heads reproduced byte
-  for byte by an independent rerun — 311:311 records, MATCH on all
+  for byte by an independent rerun — 311:311 records at the desk's internal tally — the tally stands unverified in public custody; public regeneration of the census reached 306+10 records, MATCH on all
   four heads, verified four ways. A fresh rerun at this release is
   recorded in `RELEASE_RUN.md`.
 - The framework benchmark's two states stand reconciled **as two
