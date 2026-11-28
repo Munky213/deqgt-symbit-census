@@ -6,13 +6,18 @@ import random
 import struct
 import tempfile
 import unittest
+from itertools import product
 from pathlib import Path
 
 from deqgt_symbit import (
-    ExactRatio, Power10, Measurement, encode_scaled, mediant, Refusal,
+    ExactRatio, Power10, Measurement, encode_scaled, encode_modular_ratio,
+    FloatModularKernel, mediant, Refusal,
+    GuardedInteger, OverflowGuard, MachineEpsilonLedger,
+    parse_transfer_json,
+    build_modular_lookup, compose_symplectic, origami_shear, rubik_permutation,
     Symbit, bareiss_det, unimodular_inverse, symplectic,
     capture_binary64, capture_text, export_binary64, AuditLedger,
-    MacroWrapper, compatibility_observer,
+    MacroWrapper, compatibility_observer, minor_step_scale, matrix_mirror_fold,
 )
 from deqgt_symbit.symbit import multiply, identity
 
@@ -27,6 +32,15 @@ class ExactTests(unittest.TestCase):
             with self.subTest(text=text):
                 val = ExactRatio.parse(text)
                 self.assertEqual((val.numerator, val.denominator), expected)
+
+    def test_modular_ratio_retains_wrap_and_fractional_remainder(self):
+        for value in (ExactRatio(1000, 3), ExactRatio(-1000, 3),
+                      ExactRatio(1, 3)):
+            encoded = encode_modular_ratio(value, width=4, scale=10)
+            self.assertGreaterEqual(encoded.word, 0)
+            self.assertLess(encoded.word, 16)
+            self.assertEqual(encoded.recovered(), value)
+            self.assertEqual(encoded.original, value)
 
     def test_ratio_equality_cross(self):
         self.assertEqual(ExactRatio(1, 1), ExactRatio(2, 2))
@@ -189,8 +203,140 @@ class MatrixTests(unittest.TestCase):
             state = (rng.randint(-10**20, 10**20), rng.randint(-10**20, 10**20))
             self.assertEqual(s.inverse(s.forward(state)), state)
 
+    def test_minor_step_scale_and_mirror_fold(self):
+        a = ((1, 1), (0, 1))
+        folded, inverse = matrix_mirror_fold(a)
+        self.assertEqual(folded, a)
+        self.assertEqual(multiply(folded, inverse), identity(2))
+        self.assertEqual(minor_step_scale(a), 1)
+
+    def test_two_million_mirror_trips_no_drift(self):
+        s = Symbit(((1, 1), (0, 1)), (2, -2), True)
+        initial = (113, 226)
+        report = s.fold_trips(initial, 2_000_000)
+        self.assertEqual(report['recovered'], ['113', '226'])
+        self.assertEqual(report['residual'], ['0:1', '0:1'])
+        self.assertEqual(report['trips'], '2000000')
+        self.assertEqual(report['minor_step_scale'], '1')
+        self.assertTrue(report['symplectic_pass'])
+        self.assertEqual(report['invariant'], 'PASS')
+
+    def test_fold_requires_symplectic_admission(self):
+        s = Symbit(((1, 1), (0, 1)), (0, 0))
+        with self.assertRaises(Refusal) as cm:
+            s.fold_trips((1, 2), 1)
+        self.assertEqual(cm.exception.code, 'ERR_SYMPLECTIC')
+
+    def test_janus_origami_rubik_modular_lookup_is_exact_permutation(self):
+        fold = origami_shear(((1, 1, 0), (1, 0, 1), (0, 1, 0)))
+        rotate = rubik_permutation((1, 2, 0))
+        janus = compose_symplectic(fold, rotate, fold)
+        self.assertEqual(janus.determinant, 1)
+        self.assertTrue(symplectic(janus.A))
+        state = (3, 5, 7, 11, 13, 17)
+        self.assertEqual(janus.inverse(janus.forward(state)), state)
+
+        table = build_modular_lookup(janus, width=2)
+        self.assertEqual(table.entries, 4096)
+        for coordinates in product(range(4), repeat=6):
+            self.assertEqual(table.inverse(table.apply(coordinates)), coordinates)
+
+    def test_modular_lookup_refuses_unbounded_table(self):
+        transform = origami_shear(((0, 0, 0), (0, 0, 0), (0, 0, 0)))
+        with self.assertRaises(Refusal) as cm:
+            build_modular_lookup(transform, width=3)
+        self.assertEqual(cm.exception.code, 'ERR_SIZE')
+
+
+class OverflowGuardTests(unittest.TestCase):
+    def test_exact_signed_boundaries_do_not_trigger_guard(self):
+        guard = OverflowGuard(8)
+        for value in (guard.lower_bound, guard.upper_bound):
+            encoded = guard.encode(value)
+            self.assertEqual(encoded.word, value)
+            self.assertEqual(encoded.overflow_count, 0)
+            self.assertEqual(encoded.guard, 0)
+            self.assertEqual(guard.decode(encoded), value)
+
+    def test_outside_boundary_keeps_overflow_for_reverse_compute(self):
+        guard = OverflowGuard(8)
+        for value in (guard.upper_bound + 1, guard.lower_bound - 1,
+                      10**80, -(10**80)):
+            encoded = guard.encode(value)
+            self.assertEqual(encoded.guard, 1)
+            self.assertNotEqual(encoded.overflow_count, 0)
+            self.assertEqual(guard.decode(encoded), value)
+
+    def test_guard_bit_cannot_be_falsified(self):
+        guard = OverflowGuard(8)
+        with self.assertRaises(Refusal) as cm:
+            guard.decode(GuardedInteger(127, 1, 0))
+        self.assertEqual(cm.exception.code, 'ERR_OVERFLOW_GUARD')
+
 
 class BridgeTests(unittest.TestCase):
+    def test_noninvasive_float_modular_kernel(self):
+        class CostKernelStub:
+            def __init__(self):
+                self.args = None
+
+            def ingest(self, signal, name, *, irreversible_bits=0, temperature=None):
+                self.args = (signal, name, irreversible_bits, temperature)
+                return {'signal': signal, 'irreversible_bits': irreversible_bits}
+
+        with tempfile.TemporaryDirectory() as t:
+            value = float('0.1')
+            cost = CostKernelStub()
+            epsilon = MachineEpsilonLedger(Path(t) / 'epsilon.jsonl')
+            sym = Symbit(((1, 1), (0, 1)), (0, 0), require_symplectic=True)
+            kernel = FloatModularKernel(epsilon_ledger=epsilon, cost_kernel=cost,
+                                        symbit=sym)
+            result = kernel.process(value, width=8, scale=10,
+                                    phase_state=(113, 226),
+                                    irreversible_bits=1, temperature=341)
+            self.assertIs(result.original_value, value)
+            self.assertEqual(result.source_bits, capture_binary64(value).source)
+            self.assertEqual(result.exact, capture_binary64(value).exact)
+            self.assertEqual(result.modular.recovered(), result.exact)
+            self.assertEqual(result.truncation_flag, 1)
+            self.assertEqual(cost.args, (1, 'float modular capture', 1, 341))
+            self.assertEqual(result.epsilon.residual, ExactRatio(0))
+            self.assertEqual(result.phase_report['determinant'], '1:1')
+            self.assertTrue(result.phase_report['symplectic_pass'])
+            self.assertEqual(result.phase_report['residual'], ['0:1', '0:1'])
+            restored, phase_state = kernel.inverse(result)
+            self.assertEqual(capture_binary64(restored).source, result.source_bits)
+            self.assertEqual(phase_state, (113, 226))
+            transferred = parse_transfer_json(result.to_json())
+            self.assertEqual(transferred['original_binary64_bits'], result.source_bits)
+            self.assertEqual(transferred['exact'], result.exact.as_dict())
+            self.assertEqual(transferred['truncation_flag'], '1')
+            self.assertEqual(epsilon.verify()['count'], 1)
+
+    def test_transfer_json_refuses_decimal_tokens_and_noncanonical_forms(self):
+        with self.assertRaises(Refusal) as cm:
+            parse_transfer_json('{"schema":"deqgt-symbit.float-modular.v1","value":0.1}')
+        self.assertEqual(cm.exception.code, 'ERR_TRANSFER_NUMBER')
+        with self.assertRaises(Refusal) as cm:
+            parse_transfer_json(
+                '{ "schema" : "deqgt-symbit.float-modular.v1", "value" : "1:10" }')
+        self.assertEqual(cm.exception.code, 'ERR_TRANSFER_JSON')
+
+    def test_float_kernel_inverse_preserves_signed_zero(self):
+        sym = Symbit(((1, 0), (0, 1)), (0, 0), require_symplectic=True)
+        kernel = FloatModularKernel(symbit=sym)
+        value = -0.0
+        result = kernel.process(value, width=8, scale=10, phase_state=(0, 0))
+        restored, phase_state = kernel.inverse(result)
+        self.assertEqual(struct.pack('!d', restored), struct.pack('!d', value))
+        self.assertEqual(phase_state, (0, 0))
+
+    def test_float_kernel_refuses_non_symplectic_admission(self):
+        nonsymplectic = Symbit(((1, 1), (0, 1)), (0, 0))
+        with self.assertRaises(Refusal) as cm:
+            FloatModularKernel(symbit=nonsymplectic)
+        self.assertEqual(cm.exception.code, 'ERR_SYMPLECTIC')
+
     def test_binary64_exact_capture(self):
         exact = capture_binary64(float('0.1')).exact
         self.assertEqual(exact, ExactRatio(3602879701896397, 2**55))
@@ -222,6 +368,34 @@ class BridgeTests(unittest.TestCase):
         self.assertNotEqual(output.residual, ExactRatio(0, 1))
         self.assertEqual(output.represented, value + output.residual)
         self.assertEqual(output.legacy_bits, capture_binary64(float('0.1')).source)
+
+    def test_separate_epsilon_ledger_reconciles_rounding(self):
+        with tempfile.TemporaryDirectory() as t:
+            eps_ledger = MachineEpsilonLedger(Path(t) / 'epsilon.jsonl')
+            exact = export_binary64(ExactRatio(1, 10), epsilon_ledger=eps_ledger,
+                                    accept_residual=True)
+            assessment = eps_ledger.assess(exact)
+            self.assertEqual(assessment.machine_epsilon, ExactRatio(1, 2**52))
+            self.assertTrue(assessment.error_in_ulps < ExactRatio(1, 2)
+                            or assessment.error_in_ulps == ExactRatio(1, 2))
+            self.assertTrue(assessment.within_half_ulp)
+            self.assertEqual(eps_ledger.verify()['count'], 1)
+
+    def test_refused_float_export_still_books_epsilon_separately(self):
+        with tempfile.TemporaryDirectory() as t:
+            eps_ledger = MachineEpsilonLedger(Path(t) / 'epsilon.jsonl')
+            with self.assertRaises(Refusal) as cm:
+                export_binary64(ExactRatio(1, 10), epsilon_ledger=eps_ledger)
+            self.assertEqual(cm.exception.code, 'ERR_EXPORT_TOL')
+            self.assertEqual(eps_ledger.verify()['count'], 1)
+
+    def test_epsilon_and_general_ledgers_cannot_share_a_file(self):
+        with tempfile.TemporaryDirectory() as t:
+            path = Path(t) / 'shared.jsonl'
+            with self.assertRaises(Refusal) as cm:
+                export_binary64(ExactRatio(1, 2), ledger=AuditLedger(path),
+                                epsilon_ledger=MachineEpsilonLedger(path))
+            self.assertEqual(cm.exception.code, 'ERR_EPSILON')
 
     def test_export_overflow(self):
         with self.assertRaises(Refusal) as cm:

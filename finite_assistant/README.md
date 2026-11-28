@@ -101,6 +101,28 @@ memory — each reset booked as a faux-erasure of 1:1 bit, priced at the
 Landauer floor at the switch temperature, before the cycle is allowed
 to stand.
 
+`ExternalBinaryKernel` is a read-only software seam for caller-supplied
+external error flags. It accepts only integer `0` or `1`, books the
+observation separately, and computes irreversible cost only from an
+explicit bit count and temperature. It does not poll or modify firmware,
+an OS kernel, or quantum hardware; platform adapters require a named
+read-only source and its schema.
+
+`ArchimedesScreen` is an exact SI calculator for apparent mass,
+displaced volume, buoyant correction, weight, and density. Environment
+density is optional caller-supplied data; no oxygen/hydrogen mixture is
+prepared or inferred. A comparison is made only against a caller-supplied
+reference range and only after environmental correction is available.
+An outside-range result requests review; density alone does not identify
+an alloy or establish unethical casting.
+
+```python
+result = ArchimedesScreen.assess(
+    "0.0192988", "0.000001", environment_density_kg_m3="1.2",
+    reference_density_kg_m3=("19000", "20000"))
+print(result.as_dict())  # exact N:D outputs; no JSON decimal floats
+```
+
 ## Intake discipline
 
 Temperatures enter as whole kelvin counts, as ratio dress `N:D`, as a

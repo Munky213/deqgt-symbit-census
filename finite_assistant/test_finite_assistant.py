@@ -19,7 +19,8 @@ from finite_assistant import (
     VANADIUM_ELECTRONS, VANADIUM_ION_3D_ELECTRONS, VANADIUM_ION_ELECTRONS,
     VANADIUM_SHELLS,
     VV_LONG_M1_PM, VV_PAIR_M1_PM, VV_RUTILE_PM, Cell, CycleError,
-    DemonLedger, IntakeRefusal, UnpricedAct, assistant_cycle,
+    ArchimedesScreen, DemonLedger, ExternalBinaryKernel, IntakeRefusal,
+    UnpricedAct, assistant_cycle,
     capture_temperature, dress, kelvin_from_celsius, landauer_price_enclosure,
     ln2_enclosure, stage_decimal,
 )
@@ -220,6 +221,29 @@ class LedgerTests(unittest.TestCase):
         self.assertEqual(totals["credit_bits"], 5)
         self.assertEqual(totals["faux_erase_bits"], 1)
 
+    def test_external_binary_kernel_prices_only_explicit_irreversible_bits(self):
+        ledger = DemonLedger()
+        kernel = ExternalBinaryKernel(ledger)
+        clear = kernel.ingest(0, "external status")
+        self.assertEqual(clear["error_count"], 0)
+        self.assertIsNone(clear["price_enclosure_joules"])
+        flagged = kernel.ingest(1, "external error", irreversible_bits=2,
+                                temperature=341)
+        self.assertEqual(flagged["error_count"], 1)
+        self.assertEqual(flagged["irreversible_bits"], 2)
+        self.assertEqual(flagged["ledger_residual_bits"], "0:1")
+        self.assertEqual(ledger.audit()["totals"]["debit_bits"], 4)
+        self.assertEqual(ledger.audit()["price_enclosure"],
+                         landauer_price_enclosure(2, 341))
+
+    def test_external_binary_kernel_rejects_nonbinary_and_unpriced_cost(self):
+        kernel = ExternalBinaryKernel(DemonLedger())
+        for bad in (True, False, 2, -1, 0.0):
+            with self.subTest(signal=bad), self.assertRaises(IntakeRefusal):
+                kernel.ingest(bad, "bad input")
+        with self.assertRaises(UnpricedAct):
+            kernel.ingest(1, "missing temperature", irreversible_bits=1)
+
     def test_landauer_price_enclosure_exact(self):
         lo, hi = landauer_price_enclosure(1, 341)
         self.assertIsInstance(lo, Fraction)
@@ -300,6 +324,36 @@ class AssistantCycleTests(unittest.TestCase):
         self.assertEqual(audit["totals"]["acts"], 20)
         self.assertEqual(audit["totals"]["faux_erase_bits"], 20)
         self.assertEqual(audit["residual_bits"], Fraction(0))
+
+
+class ArchimedesTests(unittest.TestCase):
+    def test_exact_environment_buoyancy_and_reference_screen(self):
+        result = ArchimedesScreen.assess(
+            "0.0192988", "0.000001", environment_density_kg_m3="1.2",
+            reference_density_kg_m3=("19000", "20000"))
+        self.assertEqual(result.apparent_density_kg_m3, Fraction(96494, 5))
+        self.assertEqual(result.corrected_mass_kg, Fraction(193, 10000))
+        self.assertEqual(result.corrected_density_kg_m3, Fraction(19300))
+        self.assertEqual(result.reference_status, "WITHIN_REFERENCE_RANGE")
+        self.assertEqual(result.as_dict()["corrected_density_kg_m3"], "19300:1")
+
+    def test_no_environment_correction_means_no_reference_verdict(self):
+        result = ArchimedesScreen.assess(
+            "0.0193", "0.000001",
+            reference_density_kg_m3=("19000", "20000"))
+        self.assertEqual(result.reference_status,
+                         "NOT_ASSESSED_ENVIRONMENT_DENSITY_REQUIRED")
+        self.assertIsNone(result.corrected_density_kg_m3)
+
+    def test_archimedes_screen_refuses_float_and_invalid_ranges(self):
+        with self.assertRaises(IntakeRefusal):
+            ArchimedesScreen.assess(0.0193, "0.000001")
+        with self.assertRaises(IntakeRefusal):
+            ArchimedesScreen.assess("0.0193", "0.000001",
+                                    environment_density_kg_m3="-1")
+        with self.assertRaises(IntakeRefusal):
+            ArchimedesScreen.assess("0.0193", "0.000001",
+                                    reference_density_kg_m3=("20000", "19000"))
 
 
 class NoFloatTests(unittest.TestCase):

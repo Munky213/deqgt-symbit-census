@@ -44,7 +44,9 @@ Source seats: the EI ATLAS -- VO2 -- Maxwell Finite Assistant document
 chain head 897db3e1) and the desk's audited claims ledger for it.
 """
 
+from dataclasses import dataclass
 from fractions import Fraction
+from typing import Optional, Tuple
 
 
 # ---------------------------------------------------------------------
@@ -469,6 +471,56 @@ class DemonLedger:
         return "\n".join(lines)
 
 
+class ExternalBinaryKernel:
+    """Read-only software seam for an externally supplied binary error bit.
+
+    The signal is an integer 0 or 1. Its observation is booked as one bit;
+    irreversible work is charged only from an independently supplied bit
+    count and temperature, never inferred from the error flag.
+    """
+
+    def __init__(self, ledger):
+        if not isinstance(ledger, DemonLedger):
+            raise IntakeRefusal("external kernel requires a DemonLedger")
+        self.ledger = ledger
+
+    def ingest(self, signal, name, *, irreversible_bits=0, temperature=None):
+        """Record one bit without probing hardware or silently inventing cost."""
+        if type(signal) is not int or signal not in (0, 1):
+            raise IntakeRefusal("external error signal must be integer 0 or 1")
+        if not isinstance(name, str) or not name:
+            raise IntakeRefusal("external signal requires a nonempty name")
+        if isinstance(irreversible_bits, bool) or not isinstance(irreversible_bits, int):
+            raise UnpricedAct("irreversible bit count must be a whole integer")
+        if irreversible_bits < 0:
+            raise UnpricedAct("irreversible bit count cannot be negative")
+
+        price = None
+        if irreversible_bits:
+            if temperature is None:
+                raise UnpricedAct("irreversible cost requires an explicit temperature")
+            price = landauer_price_enclosure(irreversible_bits, temperature)
+
+        observation = self.ledger.post_act(
+            "external signal: %s" % name, bits=1, kind=DemonLedger.OBSERVE)
+        cost = None
+        if price is not None:
+            cost = self.ledger.post_act(
+                "irreversible work: %s" % name, bits=irreversible_bits,
+                kind=DemonLedger.FAUX_ERASE, temperature=temperature)
+
+        return {
+            "name": name,
+            "signal": signal,
+            "error_count": signal,
+            "observation_act": observation["index"],
+            "irreversible_bits": irreversible_bits,
+            "price_enclosure_joules": (
+                (dress(price[0]), dress(price[1])) if price is not None else None),
+            "ledger_residual_bits": dress(self.ledger.balance_residual()),
+        }
+
+
 def assistant_cycle(cell, ledger, peak, trough):
     """One full assistant cycle: the cell switches, the demon pays.
 
@@ -490,3 +542,135 @@ def assistant_cycle(cell, ledger, peak, trough):
         raise CycleError("the assistant cycle counted %d switches, not 2"
                          % switches)
     return residual
+
+
+# ---------------------------------------------------------------------
+# Exact Archimedes screening. Environmental density is caller-supplied;
+# this module never prepares or probes a gas environment.
+# ---------------------------------------------------------------------
+
+STANDARD_GRAVITY = Fraction(980665, 100000)
+
+
+@dataclass(frozen=True)
+class ArchimedesResult:
+    apparent_mass_kg: Fraction
+    displaced_volume_m3: Fraction
+    apparent_density_kg_m3: Fraction
+    environment_density_kg_m3: Optional[Fraction]
+    buoyant_mass_kg: Optional[Fraction]
+    buoyant_force_n: Optional[Fraction]
+    corrected_mass_kg: Optional[Fraction]
+    corrected_weight_n: Optional[Fraction]
+    corrected_density_kg_m3: Optional[Fraction]
+    reference_density_kg_m3: Optional[Tuple[Fraction, Fraction]]
+    reference_status: str
+
+    def as_dict(self):
+        def exact(value):
+            return None if value is None else dress(value)
+        return {
+            "units": "SI",
+            "apparent_mass_kg": dress(self.apparent_mass_kg),
+            "displaced_volume_m3": dress(self.displaced_volume_m3),
+            "apparent_density_kg_m3": dress(self.apparent_density_kg_m3),
+            "environment_density_kg_m3": exact(self.environment_density_kg_m3),
+            "buoyant_mass_kg": exact(self.buoyant_mass_kg),
+            "buoyant_force_n": exact(self.buoyant_force_n),
+            "corrected_mass_kg": exact(self.corrected_mass_kg),
+            "corrected_weight_n": exact(self.corrected_weight_n),
+            "corrected_density_kg_m3": exact(self.corrected_density_kg_m3),
+            "reference_density_kg_m3": (
+                None if self.reference_density_kg_m3 is None else
+                tuple(dress(value) for value in self.reference_density_kg_m3)),
+            "reference_status": self.reference_status,
+        }
+
+
+def _capture_measurement(value, name):
+    if isinstance(value, bool) or isinstance(value, float):
+        raise IntakeRefusal("%s must be an exact integer, Fraction, or ratio/decimal string"
+                            % name)
+    if isinstance(value, (int, Fraction)):
+        return Fraction(value)
+    if not isinstance(value, str):
+        raise IntakeRefusal("%s has unsupported type %s"
+                            % (name, type(value).__name__))
+    body = value.strip()
+    if ":" in body:
+        if body.count(":") != 1:
+            raise IntakeRefusal("%s is not an N:D ratio" % name)
+        numerator, denominator = body.split(":")
+        try:
+            n, d = int(numerator), int(denominator)
+        except ValueError:
+            raise IntakeRefusal("%s is not an integer N:D ratio" % name)
+        if d == 0:
+            raise IntakeRefusal("%s has a zero denominator" % name)
+        return Fraction(n, d)
+    n, scale = stage_decimal(body)
+    return Fraction(n, 10 ** scale)
+
+
+class ArchimedesScreen:
+    """Exact density/buoyancy calculator; outside-range is a screen, not proof."""
+
+    @staticmethod
+    def assess(apparent_mass_kg, displaced_volume_m3, *,
+               environment_density_kg_m3=None,
+               reference_density_kg_m3=None):
+        mass = _capture_measurement(apparent_mass_kg, "apparent mass")
+        volume = _capture_measurement(displaced_volume_m3, "displaced volume")
+        if mass <= 0 or volume <= 0:
+            raise IntakeRefusal("mass and displaced volume must be positive")
+
+        env_density = None
+        buoyant_mass = None
+        buoyant_force = None
+        corrected_mass = None
+        corrected_weight = None
+        corrected_density = None
+        if environment_density_kg_m3 is not None:
+            env_density = _capture_measurement(
+                environment_density_kg_m3, "environment density")
+            if env_density < 0:
+                raise IntakeRefusal("environment density cannot be negative")
+            buoyant_mass = env_density * volume
+            buoyant_force = buoyant_mass * STANDARD_GRAVITY
+            corrected_mass = mass + buoyant_mass
+            corrected_weight = corrected_mass * STANDARD_GRAVITY
+            corrected_density = corrected_mass / volume
+
+        reference = None
+        if reference_density_kg_m3 is not None:
+            if (not isinstance(reference_density_kg_m3, (tuple, list))
+                    or len(reference_density_kg_m3) != 2):
+                raise IntakeRefusal("reference density must be a (minimum, maximum) pair")
+            low = _capture_measurement(reference_density_kg_m3[0], "reference minimum")
+            high = _capture_measurement(reference_density_kg_m3[1], "reference maximum")
+            if low <= 0 or high < low:
+                raise IntakeRefusal("reference density range must be positive and ordered")
+            reference = (low, high)
+
+        if reference is None:
+            status = "NOT_CHECKED_NO_REFERENCE"
+        elif corrected_density is None:
+            status = "NOT_ASSESSED_ENVIRONMENT_DENSITY_REQUIRED"
+        elif reference[0] <= corrected_density <= reference[1]:
+            status = "WITHIN_REFERENCE_RANGE"
+        else:
+            status = "OUTSIDE_REFERENCE_RANGE_REQUIRES_REVIEW"
+
+        return ArchimedesResult(
+            apparent_mass_kg=mass,
+            displaced_volume_m3=volume,
+            apparent_density_kg_m3=mass / volume,
+            environment_density_kg_m3=env_density,
+            buoyant_mass_kg=buoyant_mass,
+            buoyant_force_n=buoyant_force,
+            corrected_mass_kg=corrected_mass,
+            corrected_weight_n=corrected_weight,
+            corrected_density_kg_m3=corrected_density,
+            reference_density_kg_m3=reference,
+            reference_status=status,
+        )

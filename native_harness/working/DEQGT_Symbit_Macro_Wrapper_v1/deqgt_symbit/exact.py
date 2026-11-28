@@ -168,6 +168,64 @@ class ScaledState:
                 'recovered': self.recovered().as_dict()}
 
 
+@dataclass(frozen=True)
+class ModularRatioState:
+    """Reversible modular encoding of a scaled exact N:D value."""
+    word: int
+    width: int
+    modular_count: int
+    scale: int
+    residual: ExactRatio
+    original: ExactRatio
+
+    @property
+    def modulus(self) -> int:
+        return 1 << self.width
+
+    def recovered(self) -> ExactRatio:
+        scaled_integer = self.word + self.modular_count * self.modulus
+        return ExactRatio(scaled_integer, self.scale) + self.residual
+
+    def as_dict(self) -> dict:
+        return {
+            'word': str(self.word),
+            'width': str(self.width),
+            'modulus': str(self.modulus),
+            'modular_count': str(self.modular_count),
+            'scale': str(self.scale),
+            'residual': self.residual.as_dict(),
+            'original': self.original.as_dict(),
+            'recovered': self.recovered().as_dict(),
+        }
+
+
+def encode_modular_ratio(exact: ExactRatio, width: int,
+                         scale: int) -> ModularRatioState:
+    """Encode an N:D ratio as modular word + count + exact fractional remainder.
+
+    Neither modular wrap nor fractional truncation is discarded. The
+    original value is recovered exactly from all three seats.
+    """
+    _integer(width)
+    _integer(scale)
+    if width < 1:
+        raise Refusal('ERR_SIZE', 'modular word width must be positive')
+    if scale < 1:
+        raise Refusal('ERR_SCALE', 'modular weight scale must be positive')
+    if not isinstance(exact, ExactRatio):
+        raise Refusal('ERR_TYPE', 'modular encoding requires an ExactRatio')
+    scaled_numerator = exact.numerator * scale
+    integer_part, remainder = divmod(scaled_numerator, exact.denominator)
+    modulus = 1 << width
+    modular_count, word = divmod(integer_part, modulus)
+    residual = ExactRatio(remainder, exact.denominator * scale)
+    encoded = ModularRatioState(word, width, modular_count, scale,
+                                residual, exact)
+    if encoded.recovered() != exact:
+        raise Refusal('ERR_INVERSE', 'modular ratio round trip failed')
+    return encoded
+
+
 def encode_scaled(exact: ExactRatio, scale: int, *, allow_residual: bool = False) -> ScaledState:
     _integer(scale)
     if scale < 1:

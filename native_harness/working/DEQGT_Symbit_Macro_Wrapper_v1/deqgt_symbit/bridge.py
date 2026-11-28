@@ -7,6 +7,7 @@ import struct
 from typing import Any, Callable
 
 from .errors import Refusal
+from .epsilon import MachineEpsilonLedger
 from .exact import ExactRatio
 from .ledger import AuditLedger
 from .symbit import Symbit, State, symplectic
@@ -87,13 +88,19 @@ def assess_binary64(exact: ExactRatio) -> Export:
 
 
 def export_binary64(exact: ExactRatio, *, ledger: AuditLedger | None = None,
+                    epsilon_ledger: MachineEpsilonLedger | None = None,
                     accept_residual: bool = False) -> Export:
     """Strict by default. Residual is BOOKED before a refusal, when ledger is supplied.
 
     Opt-in override returns both float and exact residual, never a bare float.
     """
+    if (ledger is not None and epsilon_ledger is not None
+            and ledger.filepath.resolve() == epsilon_ledger.filepath.resolve()):
+        raise Refusal('ERR_EPSILON', 'epsilon and general audit ledgers need separate files')
     result = assess_binary64(exact)
     exact_match = result.residual == ExactRatio(0, 1)
+    if epsilon_ledger is not None:
+        epsilon_ledger.record(result)
     if ledger is not None:
         ledger.append({'kind': 'export_boundary', **result.as_dict(),
                        'decision': 'admitted' if exact_match or accept_residual else 'refused'})

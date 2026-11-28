@@ -1,6 +1,8 @@
 """Integer lattice Symbit: exact Bareiss, admission, inverse, symplectic gate."""
 from __future__ import annotations
 from dataclasses import dataclass
+from functools import cached_property
+from math import gcd
 from .errors import Refusal
 
 Matrix = tuple[tuple[int, ...], ...]
@@ -106,6 +108,48 @@ def identity(n: int) -> Matrix:
     return tuple(tuple(1 if i == j else 0 for j in range(n)) for i in range(n))
 
 
+def minor_step_scale(a: Matrix) -> int:
+    """The common scale of every proper minor of A.
+
+    For a unimodular lattice map this is normally 1:1.  The result gives
+    an exact step scale for folding workloads and avoids any rational or
+    floating-point growth in a repeated computation.
+    """
+    a = matrix(a)
+    n = len(a)
+    scale = 0
+    for size in range(1, n):
+        for rows in _index_combinations(n, size):
+            for cols in _index_combinations(n, size):
+                minor = tuple(tuple(a[i][j] for j in cols) for i in rows)
+                value = bareiss_det(minor)
+                scale = gcd(scale, abs(value))
+                if scale == 1:
+                    return 1
+    return 1 if scale == 0 else scale
+
+
+def _index_combinations(n: int, size: int):
+    """Small, exact itertools-free combination generator."""
+    from itertools import combinations
+    return combinations(range(n), size)
+
+
+def matrix_mirror_fold(a: Matrix) -> tuple[Matrix, Matrix]:
+    """Return (A, A^-1) from one exact admission.
+
+    This is an integer mirror pair and does not allocate a rational history.
+    """
+    a = matrix(a)
+    det = bareiss_det(a)
+    if det not in (1, -1):
+        raise Refusal('ERR_DET', f'mirror fold requires determinant +/-1:1; got {det}:1')
+    inverse = unimodular_inverse(a, det)
+    if multiply(a, inverse) != identity(len(a)):
+        raise Refusal('ERR_INVERSE', 'mirror fold failed')
+    return a, inverse
+
+
 def _serialized(z) -> list[str]:
     return [str(n) for n in z]
 
@@ -135,6 +179,11 @@ class Symbit:
     def determinant(self) -> int:
         return bareiss_det(self.A)
 
+    @cached_property
+    def inverse_matrix(self) -> Matrix:
+        """Bounded-cost inverse matrix for repeated exact trips."""
+        return unimodular_inverse(self.A, self.determinant)
+
     def forward(self, state: State) -> State:
         state = tuple(_int(n) for n in state)
         return tuple(x + y for x, y in zip(mat_vec(self.A, state), self.b))
@@ -142,7 +191,49 @@ class Symbit:
     def inverse(self, transformed: State) -> State:
         transformed = tuple(_int(n) for n in transformed)
         delta = tuple(x - y for x, y in zip(transformed, self.b))
-        return mat_vec(unimodular_inverse(self.A, self.determinant), delta)
+        return mat_vec(self.inverse_matrix, delta)
+
+    def mirror_trip(self, state: State) -> tuple[State, State]:
+        """Apply one forward/inverse mirror pair.
+
+        The returned residual is the exact zero vector.  No intermediate
+        matrix or rational state is retained.
+        """
+        state = tuple(_int(n) for n in state)
+        transformed = self.forward(state)
+        recovered = self.inverse(transformed)
+        residual = tuple(a - b for a, b in zip(recovered, state))
+        if any(residual):
+            raise Refusal('ERR_INVERSE', 'mirror trip residual nonzero')
+        return recovered, residual
+
+    def fold_trips(self, state: State, trips: int) -> dict:
+        """Run repeated mirror trips with a fixed number of exact operations.
+
+        Every trip is exact and immediately closes forward/inverse.  The
+        implementation retains only the current state and one cached
+        inverse matrix; it does not grow a history matrix. Cost per trip
+        is nonzero and depends on matrix/state width.
+        """
+        if not self.require_symplectic:
+            raise Refusal('ERR_SYMPLECTIC',
+                          'folded conservation trips require symplectic admission')
+        if type(trips) is not int or trips < 0:
+            raise Refusal('ERR_TYPE', 'trip count must be a nonnegative integer')
+        state = tuple(_int(n) for n in state)
+        for _ in range(trips):
+            state, residual = self.mirror_trip(state)
+            if any(residual):
+                raise Refusal('ERR_INVERSE', 'folded trip residual nonzero')
+        return {
+            'trips': str(trips),
+            'recovered': _serialized(state),
+            'residual': ['0:1' for _ in state],
+            'minor_step_scale': str(minor_step_scale(self.A)),
+            'inverse_matrix_cached': True,
+            'symplectic_pass': symplectic(self.A),
+            'invariant': 'PASS',
+        }
 
     def verify(self, state: State) -> dict:
         state = tuple(_int(n) for n in state)
