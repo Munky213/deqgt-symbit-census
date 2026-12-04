@@ -1,10 +1,3 @@
-# PREPARED — NOT PUSHED. Prepared by the desk 2026-12-04.
-# Defect corrected: the nested package metadata as pushed declares
-# license = "All rights reserved; licensing pending author approval",
-# which contradicts the repository root LICENSE (Apache License 2.0,
-# verified by reading) and CITATION.cff (license: Apache-2.0).
-# This prepared copy changes ONLY the license line, to match the
-# repository's own root licence. Every other line is as pushed.
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"

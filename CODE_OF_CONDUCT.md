@@ -1,10 +1,3 @@
-<!-- PREPARED — NOT PUSHED. Prepared by the desk 2026-12-04.
-     The repository carries no code of conduct today. This draft is
-     written from the repository's own standing conventions as recorded
-     in CONTRIBUTING.md (execute, don't trust; append-only custody;
-     corrections as new dated entries beside the originals). Hans
-     approves or replaces it before it is pushed. -->
-
 # Code of Conduct
 
 ## The standard
