@@ -1,3 +1,10 @@
+# PREPARED — NOT PUSHED. Prepared by the desk 2026-12-04.
+# Defect corrected: the nested package metadata as pushed declares
+# license = "All rights reserved; licensing pending author approval",
+# which contradicts the repository root LICENSE (Apache License 2.0,
+# verified by reading) and CITATION.cff (license: Apache-2.0).
+# This prepared copy changes ONLY the license line, to match the
+# repository's own root licence. Every other line is as pushed.
 [build-system]
 requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
@@ -8,7 +15,7 @@ version = "0.1.0"
 description = "Exact integer/colon-ratio capture, reversible Symbit checks, non-disruptive legacy audit"
 requires-python = ">=3.10"
 authors = [{name = "Hans Lee Simmons"}]
-license = {text = "All rights reserved; licensing pending author approval"}
+license = {text = "Apache-2.0"}
 
 [tool.setuptools.packages.find]
 include = ["deqgt_symbit*"]

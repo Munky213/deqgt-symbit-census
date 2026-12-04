@@ -72,8 +72,8 @@ package, not the prose about the package.
 Stated at the size the sealed record carries, so a contributor
 knows what is being replicated:
 
-- The native package test suite stands at 46:46, run and sealed;
-  the Finite Assistant suite at 29:29.
+- The native package test suite stands at 62:62, run and sealed;
+  the Finite Assistant suite at 34:34.
 - The native harness ledgers stand closed at 311:311 records at the
   desk's internal tally — **the tally stands unverified in public
   custody**; public regeneration of the census reached 306+10

@@ -1,6 +1,7 @@
 .github/ISSUE_TEMPLATE/replication-report.md
 AI_DISCLOSURE.md
 CITATION.cff
+CODE_OF_CONDUCT.md
 CONTRIBUTING.md
 DELTA512_SPEC.md
 ENVIRONMENT.md
@@ -9,6 +10,7 @@ README.md
 RECONCILIATION.md
 RELEASE_RUN.md
 delta512_vectors.json
+exhibits/iqm-emerald-diligence/EXHIBIT.md
 finite_assistant/.gitignore
 finite_assistant/README.md
 finite_assistant/demo_output.txt
@@ -79,5 +81,7 @@ native_harness/working/DEQGT_Symbit_Macro_Wrapper_v1/provenance/Symbit-Agent-Whi
 native_harness/working/DEQGT_Symbit_Macro_Wrapper_v1/pyproject.toml
 native_harness/working/DEQGT_Symbit_Macro_Wrapper_v1/tests/test_wrapper.py
 native_harness/working/DEQGT_Symbit_Macro_Wrapper_v1/verify_manifest.py
+paper.bib
+paper.md
 seal/seal.py
 seal/seal_entry.py

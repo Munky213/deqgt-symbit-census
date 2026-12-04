@@ -29,7 +29,7 @@ prevent.
 | Twelve-field sweep | FIELDS reviewed — a literature census, not executions | 12:1 fields: READY 4:1, BRIDGEABLE 7:1, SEAT ONLY 1:1 |
 | Shear long-runs | EXECUTION CYCLES | 10^6 cycles × 3:1 trials; 2 × 10^7 cycles out and back |
 | Janus leapfrog faces | EXECUTIONS | 6:1 faces × 10000:1 steps |
-| Native harness (`native_harness/`) | EXECUTIONS recorded as ledger records | 311:311 records across four ledgers (5:1 + 102:1 + 102:1 + 102:1) at the desk's internal tally — the tally stands unverified in public custody; public regeneration of the census reached 306+10 records; package test suite 46:46 |
+| Native harness (`native_harness/`) | EXECUTIONS recorded as ledger records | 311:311 records across four ledgers (5:1 + 102:1 + 102:1 + 102:1) at the desk's internal tally — the tally stands unverified in public custody; public regeneration of the census reached 306+10 records; package test suite 62:62 |
 | Wrapper benchmark + repair (`macrowrapper/`, seats sealed 2026-11-09 / 2026-11-10) | EXECUTIONS per seat, as printed in their records | per-seat step, addition, and transition counts; repair invariant checks 400000:1 (checks — their own population) |
 | Float-lane censuses (dossier Part B.3) | DISCREPANCY CASES — the substrate's population, fenced from the claim | as sealed in the dossier, unmerged |
 

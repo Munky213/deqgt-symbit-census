@@ -12,7 +12,7 @@ record stands at the lead, as it does on every product of the desk:
 
 - **SYMBIT — True Jacobian, Omega Reversible: Integer Symplectic
   Conservation, with the Legacy Macro Wrapper.** Levels 0–3 held:
-  Level 3 verified in simulation, its suite at 46:46 tests, its audit
+  Level 3 verified in simulation, its suite at 62:62 tests, its audit
   ledgers closed at 311:311 records. Level 4 is a physical logged QPU
   run only — hardware ready, seated at the author's own act, never a
   capability gap. The hard seat is running in a leaking system without
@@ -141,7 +141,7 @@ Python 3, standard library only. Nothing to install.
 python3 finite_assistant/demo_run.py
 # (its executed output stands in finite_assistant/demo_output.txt)
 
-# the test suite: 29 tests
+# the test suite: 34 tests
 python3 -m unittest discover -s finite_assistant -v
 ```
 

@@ -13,7 +13,7 @@ installs, and no network access at run time.
 | Python | 3.12.3 |
 | System | Linux (kernel 7.0.0-44-generic, x86_64) |
 | Python imports used across the package | stdlib only: `hashlib`, `json`, `os`, `sys`, `time`, `pathlib`, `fractions`, `itertools`, `random`, `base64`, `platform` |
-| Test runner | `python3 -m unittest` (the suite reports "Ran 46 tests … OK"); pytest is **not** required and was not used |
+| Test runner | `python3 -m unittest` (the suite reports "Ran 62 tests … OK"); pytest is **not** required and was not used |
 | C++ exhibits | `framework_benchmark/handin_cpp_as_printed.cpp` and `framework_corrected/fixed_cpp_kernel.cpp` compile with `g++ -O0` (system g++ on PATH at this release); they are exhibits beside the Python seats, not load-bearing for any verdict |
 | PowerShell exhibit | `native_harness/working/DEQGT_Symbit_Macro_Wrapper_v1/Invoke-DeqgtSymbit.ps1` rides as part of the original package's own manifest; it is not executed by any seat in this release |
 
