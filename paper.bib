@@ -1,13 +1,3 @@
-% paper.bib -- corrected whole file (JOSS readiness corrections, 2026-12-11).
-% Replaces the file at repository HEAD, which carried one active entry
-% (the claim dossier's DOI, labelled as the software's archive seat)
-% and six commented placeholders. Here the software is cited to the
-% software archive, the dossier is cited separately for the claim, and
-% every predecessor seat the paper names carries a real entry.
-% Entries marked VERIFY carry only what the desk's record or the
-% primary sources in front of it verify; confirm the flagged field
-% against the original before submission -- nothing here is invented.
-
 @software{simmons_symbit_software,
   author    = {Simmons, Hans Lee},
   title     = {SYMBIT — True Jacobian, Omega Reversible: Integer Symplectic Conservation, with the Legacy Macro Wrapper},
@@ -40,26 +30,25 @@
   doi     = {10.1090/S0025-5718-1968-0226829-0}
 }
 
-% VERIFY: Sylvester's determinant identity in its original 1851 seat.
-% The identity itself is carried in the title and proof of Bareiss
-% (1968) above; confirm this entry's journal and page seat against
-% the original before submission.
 @article{sylvester1851,
-  author  = {Sylvester, James Joseph},
-  title   = {On a Remarkable Discovery in the Theory of Canonical Forms and of Hyperdeterminants},
-  journal = {Philosophical Magazine},
-  year    = {1851},
-  note    = {Original seat of the determinant identity Bareiss (1968) builds on; journal series and pages to be confirmed before submission.}
+  author = {Sylvester, James Joseph},
+  title = {On the relation between the minor determinants of linearly equivalent quadratic functions},
+  journal = {The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science},
+  volume = {1},
+  number = {4},
+  pages = {295--305},
+  year = {1851},
+  doi = {10.1080/14786445108646735}
 }
 
-% Rannou (1974) is named by Earn (1994) as the first elimination of
-% round-off error in area-preserving plane maps. Cited here at the
-% size the citing source verifies.
-@misc{rannou1974,
-  author = {Rannou, Fernand},
-  title  = {On the elimination of round-off error in area-preserving plane maps},
-  year   = {1974},
-  note   = {As cited in Earn (1994); the first area-preserving lattice maps.}
+@article{rannou1974,
+  author = {Rannou, F.},
+  title = {Numerical Study of Discrete Plane Area-Preserving Mappings},
+  journal = {Astronomy and Astrophysics},
+  volume = {31},
+  pages = {289--301},
+  year = {1974},
+  url = {https://ui.adsabs.harvard.edu/abs/1974A%26A....31..289R/abstract}
 }
 
 @article{earn_tremaine1992,
@@ -68,7 +57,8 @@
   journal = {Physica D: Nonlinear Phenomena},
   volume  = {56},
   pages   = {1--22},
-  year    = {1992}
+  year    = {1992},
+  doi     = {10.1016/0167-2789(92)90047-Q}
 }
 
 @incollection{earn1994,
@@ -83,24 +73,25 @@
   note      = {arXiv:astro-ph/9408024}
 }
 
-% VERIFY journal/pages before submission; the seat itself — the first
-% bit-reversible molecular-dynamics integrator — is stated in Rein &
-% Tamayo (2018).
 @article{levesque_verlet1993,
-  author  = {Levesque, Dominique and Verlet, Loup},
-  title   = {Molecular Dynamics and Time Reversibility},
+  author = {Levesque, D. and Verlet, L.},
+  title = {Molecular Dynamics and Time Reversibility},
   journal = {Journal of Statistical Physics},
-  year    = {1993},
-  note    = {Journal volume and pages to be confirmed before submission.}
+  volume = {72},
+  pages = {519--537},
+  year = {1993},
+  doi = {10.1007/BF01048022}
 }
 
-% Carried at the repository's own naming (the lattice-dynamics seat);
-% VERIFY the full citation against the original before submission.
-@misc{syer_tremaine1995,
-  author = {Syer, D. and Tremaine, Scott},
-  title  = {Lattice dynamics seat, as named in the repository},
-  year   = {1995},
-  note   = {Placeholder title at the repository's own naming; replace with the original's title, journal and pages before submission.}
+@article{syer_tremaine1995,
+  author = {Syer, D. and Tremaine, S.},
+  title = {Lattice Stellar Dynamics},
+  journal = {Monthly Notices of the Royal Astronomical Society},
+  volume = {276},
+  number = {2},
+  pages = {467--475},
+  year = {1995},
+  doi = {10.1093/mnras/276.2.467}
 }
 
 @article{rein_tamayo2018,
@@ -111,11 +102,11 @@
   number  = {3},
   pages   = {3351--3357},
   year    = {2018},
-  note    = {arXiv:1704.07715}
+  doi     = {10.1093/mnras/stx2479}
 }
 
 @misc{rfc8785,
-  author = {Rundgren, Anders and Jordan, Ben},
+  author = {Rundgren, Anders and Jordan, Bret and Erdtman, Samuel},
   title  = {{JSON} Canonicalization Scheme ({JCS})},
   series = {RFC 8785},
   year   = {2020},

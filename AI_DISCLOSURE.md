@@ -25,3 +25,20 @@ asks for at submission: the tools, their scope, and the human review.
   claims, or certified its results. The desk's standing rule, his
   words in substance: the students check, never confirm — and a
   confirmation that executed nothing confirms nothing.
+
+## Reviewer update — 21 December 2026
+
+OpenAI ChatGPT/Codex prepared the reviewer determinant checks, compared
+bibliographic records with publisher copies, and revised manuscript wording
+under Hans Lee Simmons's direction. The author designed the Symbit framework
+and chose the exact representation, the separate form and inverse checks,
+and the reproducibility requirements. The task environment did not expose
+a model version; past tool versions are not independently established here.
+
+The generated additions were checked by a separate exact rational
+determinant implementation, negative controls and a clean repository
+replay. GitHub Actions independently executed the updated verification
+steps on the review branch. These checks are software validation, not an
+assertion that the author has manually reviewed every new line. The earlier
+human-review statement above belongs to the historical release; review and
+approval of the final submission candidate are the author's responsibility.

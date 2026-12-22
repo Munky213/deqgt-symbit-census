@@ -163,7 +163,7 @@ eligibility decision.
 
 ## The set anchor
 
-Current reviewer-benchmark tree: **`7bf19bedbb9e5c482b8b6c098cc30c1a4f41ae83fe7778c309875041e17122d1`** over 125:1 paths. The earlier roots below are historical.
+Current reviewer-benchmark tree: **`f90baa22e6787f705b4d497eaa03ca352a4b1842dd493b98aa17d1ea8dd6e83c`** over 125:1 paths. The earlier roots below are historical.
 
 Merkle root over the exact pushed file set of this repository,
 computed by `merkle_root.py`, excluding `README.md` and

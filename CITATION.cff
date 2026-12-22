@@ -20,7 +20,7 @@ identifiers:
     description: "The census-priority claim dossier deposit (concept DOI, all versions)"
   - type: doi
     value: "10.5281/zenodo.24841424"
-    description: "The software archive deposit of this repository's JOSS submission state (this version)"
+    description: "Earlier software archive deposit; not the current JOSS review commit"
   - type: doi
     value: "10.5281/zenodo.24841423"
     description: "The software archive deposit (concept DOI, all versions)"
