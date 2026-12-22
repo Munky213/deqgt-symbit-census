@@ -77,9 +77,12 @@ CORE seats only. Two scoping fences ride with it, stated plainly:
 the Rhind engine revision (seat 34) stands **outside** the verified
 release claim — the engine file is not in custody, only patch
 instructions are prepared, and no revision can be struck against an
-absent file; and the CI seat (32) is staged as a workflow file in
-the tree and stands OPEN until the workflow has run on the public
-repository under the author's Workflows permission.
+absent file. The CI seat (32/37) now STANDS for the documented public
+execution at commit `3c31b98e5dd63f3e1ddf253f7e92a0f71ba11ac1`:
+[run 50935339440](https://github.com/Munky213/deqgt-symbit-census/actions/runs/50935339440).
+The local observer checks workflow presence only. The dated reconciliation
+in PROOF_LEDGER.md records the actual remote job and its full census:
+18 PASS, 0 FAIL, 19 NOT RUNNABLE HERE, 1 OPEN. Seat 34 remains OPEN.
 
 ## Appending a seat (the append-only law)
 

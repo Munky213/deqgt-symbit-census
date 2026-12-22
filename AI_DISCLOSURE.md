@@ -38,7 +38,12 @@ a model version; past tool versions are not independently established here.
 The generated additions were checked by a separate exact rational
 determinant implementation, negative controls and a clean repository
 replay. GitHub Actions independently executed the updated verification
-steps on the review branch. These checks are software validation, not an
+steps on the review branch at commit
+`3c31b98e5dd63f3e1ddf253f7e92a0f71ba11ac1`:
+[run 50935339440](https://github.com/Munky213/deqgt-symbit-census/actions/runs/50935339440),
+job 157237748500, completed successfully (18 PASS, 0 FAIL, 19 NOT
+RUNNABLE HERE, 1 OPEN). The original historical fixture remains unshipped.
+These checks are software validation, not an
 assertion that the author has manually reviewed every new line. The earlier
 human-review statement above belongs to the historical release; review and
 approval of the final submission candidate are the author's responsibility.

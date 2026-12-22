@@ -107,3 +107,48 @@ not certify the original 927-case fixture.
 | 43 | Wrong-result refusal | 927:927 | same cases as seats 40–42, deliberately wrong expected result |
 
 Replay: `python3 framework_corrected/reviewer_modular_census.py`.
+
+
+## Public CI reconciliation — 2026-12-21 Central / 2026-12-22 UTC
+
+**Correction to seats 32 and 37: STANDS for the documented public run.**
+The earlier OPEN record stays in custody above. The historical failed run
+[50933096593](https://github.com/Munky213/deqgt-symbit-census/actions/runs/50933096593)
+at commit `77a3e3aadc9ee7580693655dcc211992fea1ce50` reported two failed
+seats, not one: seat 7 printed no total and seat 6 printed no census line.
+Public core: PASS 13:1, FAIL 2:1, OPEN 1:1. Optional evidence:
+NOT RUNNABLE HERE 18:1. The missing widened fixture explains the absent
+historical totals (tree/runner derivation, not an exception quoted from the
+log). No determinant mismatch was printed there.
+
+The repair at `142353c140bb34704b8a0e782bb76510e121a169` separates the
+original historical fixture, the bundled matrices, and the new seeded
+cohort. The GitHub Actions run
+[50935339440](https://github.com/Munky213/deqgt-symbit-census/actions/runs/50935339440)
+at `3c31b98e5dd63f3e1ddf253f7e92a0f71ba11ac1` completed successfully.
+Job 157237748500, step 7, prints SUITE VERDICT: PASS. The native wrapper
+suite (step 5) ran 67:67; Finite Assistant (step 6) ran 34:34.
+The observed proof census is:
+
+| Class | Seats | PASS | FAIL | NOT RUNNABLE HERE | OPEN |
+|---|---:|---:|---:|---:|---:|
+| Public core | 19:1 | 18:1 | 0:1 | 0:1 | 1:1 |
+| Optional evidence | 19:1 | 0:1 | 0:1 | 19:1 | 0:1 |
+| Total | 38:1 | 18:1 | 0:1 | 19:1 | 1:1 |
+
+Seat 7: 304:304 and 102:102, residual 0:1. Seats 40, 41, 42:
+309:309 each, residual 0:1; seat 43: 927:927 wrong-result refusals
+on those same matrices, residual 0:1. Seat 6 remains NOT RUNNABLE
+HERE: the original 927:1-case widened fixture is outside the public
+tree. Seat 34 remains OPEN. The 19 optional seats are not passes.
+These counts are the GitHub log's per-seat observations, not a claim
+of 38 independent new mathematical proofs. The local CI observer
+checks for the workflow directory; the linked run is the evidence of
+actual remote execution, not the directory check.
+
+Muse's landed-branch audit independently matched the snapshot files
+126:126. It explicitly lacked the later Actions logs; the evidence
+above closes that observation without rewriting the prior audit or
+relabeling the historical fixture. ChatGPT/Codex prepared the
+reviewer additions; Hans Lee Simmons is the author. No merge, journal
+submission, or decision on the optional ORCID field is implied.
