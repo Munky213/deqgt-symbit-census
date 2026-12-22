@@ -107,3 +107,14 @@ not certify the original 927-case fixture.
 | 43 | Wrong-result refusal | 927:927 | same cases as seats 40–42, deliberately wrong expected result |
 
 Replay: `python3 framework_corrected/reviewer_modular_census.py`.
+
+## Affine family and Tesla clock addendum — 2026-12-21
+
+The approved JOSS snapshot is the parent of this separate development
+branch. The proof and replay are documented in
+[Affine shear and Tesla clock](docs/AFFINE_SHEAR_AND_TESLA_CLOCK.md).
+
+| Seat | Statement and executable check |
+|---|---|
+| 44 | An affine upper shear preserves Ω iff its shear block is symmetric. Cross-check the full residual, strict admission/refusal, inverse and associative composition. |
+| 45 | A signed step on the 360-slot model inverts; retaining the turn count also preserves the lifted position. Check Tesla's eight drawing offsets separately from the exact integer quarter-turn control. |

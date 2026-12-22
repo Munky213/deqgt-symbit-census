@@ -41,6 +41,8 @@ MODULES = [
     "seat_finite_assistant",
     "seat_bareiss",
     "seat_modular_lane",
+    "seat_affine_shear",
+    "seat_tesla_clock",
     "seat_ca",
     "seat_native_ledgers",
     "seat_delta512",

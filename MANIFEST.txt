@@ -19,6 +19,7 @@ benchmark_handoff/DEQGT_BENCHMARK_HANDOFF.md
 benchmark_handoff/deqgt_core_corrected.py
 benchmark_handoff/test_deqgt_core_corrected.py
 delta512_vectors.json
+docs/AFFINE_SHEAR_AND_TESLA_CLOCK.md
 exhibits/iqm-emerald-diligence/EXHIBIT.md
 finite_assistant/.gitignore
 finite_assistant/README.md
@@ -108,6 +109,7 @@ proofs/fixtures/elemental/ledger.json
 proofs/fixtures/elemental/reaction_benchmarks.json
 proofs/proof_common.py
 proofs/run_all_proofs.py
+proofs/seat_affine_shear.py
 proofs/seat_bareiss.py
 proofs/seat_ca.py
 proofs/seat_cbor.py
@@ -124,5 +126,6 @@ proofs/seat_native_ledgers.py
 proofs/seat_native_suite.py
 proofs/seat_open_seats.py
 proofs/seat_stubs.py
+proofs/seat_tesla_clock.py
 seal/seal.py
 seal/seal_entry.py

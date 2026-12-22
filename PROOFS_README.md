@@ -156,3 +156,9 @@ fixture is available with verified provenance it can be placed at
 the public runner prints NOT RUNNABLE HERE rather than PASS. A
 present, incorrect or malformed fixture fails. The new cases are
 not the historical fixture, even though the sample sizes match.
+
+## Affine shear and Tesla clock addendum
+
+See [the derivations and replay commands](docs/AFFINE_SHEAR_AND_TESLA_CLOCK.md)
+for public seats 44 and 45. These tests distinguish associativity,
+symplecticity, exact record recovery, and the historical patent evidence.
