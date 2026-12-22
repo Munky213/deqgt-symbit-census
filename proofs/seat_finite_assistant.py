@@ -1,10 +1,14 @@
 #!/usr/bin/env python3
 """Ledger seat 3 -- the Finite Assistant suite.
 
-Runs the module's unittest suite in this tree. The tree carries
-29:1 test methods; the release record carries the suite at 34:34.
-Both faces are stated on the ledger line; this runner executes the
-face that stands in this tree and asserts it whole.
+Runs the module's unittest suite in this tree and asserts it whole.
+
+Count history, preserved and never merged: the ledger line was
+struck when this staging tree carried 29:1 test methods and the
+release record carried 34:34. The tree as it now stands executes
+34:34 -- the two faces meet at the executed count, and this runner
+asserts it. The historical 29:1 staging face stands in the ledger
+line and in this note; it is not rewritten.
 """
 import re
 import sys
@@ -21,15 +25,16 @@ def run():
         cwd=ROOT, timeout=600)
     m = re.search(r"Ran (\d+) tests", out)
     ran = int(m.group(1)) if m else 0
-    ok = code == 0 and ran == 29 and "\nOK" in out
+    ok = code == 0 and ran == 34 and "\nOK" in out
     return [result(
         "3 finite assistant suite",
-        "%d:29 tests ran in this tree, %s" % (ran, "OK" if "\nOK" in out
+        "%d:34 tests ran in this tree, %s" % (ran, "OK" if "\nOK" in out
                                               else "not OK"),
-        "29:29 in this staging tree (34:34 in the release record)",
+        "34:34 executed in this tree (34:34 in the release record)",
         "0:1" if ok else "1:1",
         PASS if ok else FAIL,
-        "both faces stated on ledger seat 3; neither merged",
+        "historical staging face 29:29 preserved on ledger seat 3; "
+        "the executed count is asserted, not the struck expectation",
     )]
 
 

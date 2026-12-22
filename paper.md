@@ -1,9 +1,3 @@
-<!-- Built whole by the desk 2026-12-04 under Hans Lee Simmons's full-reign
-     grant for the JOSS work, from facts verified in the readiness audit
-     against the repository itself. Unverifiable fields — ORCID and
-     affiliation — stand as NAMED BLANKS, never invented. The date is set
-     at submission. -->
-
 ---
 title: 'SYMBIT: Integer Symplectic Conservation with Exact Reversible Census Computation'
 tags:
@@ -23,9 +17,17 @@ date: '[NAMED BLANK — set at submission]'
 bibliography: paper.bib
 ---
 
+<!-- Built whole by the desk 2026-12-04 under Hans Lee Simmons's full-reign
+     grant for the JOSS work, from facts verified in the readiness audit
+     against the repository itself. Unverifiable fields — ORCID and
+     affiliation — stand as NAMED BLANKS, never invented. The date is set
+     at submission. -->
+
+
 # Summary
 
-SYMBIT is the runnable code of the DEQGT Symbit census: a package for
+SYMBIT [@simmons_symbit_software] is the runnable code of the DEQGT
+Symbit census: a package for
 executing integer symplectic maps one seat at a time and reading, for
 each executed seat, the two quantities that decide whether the
 computation conserved what it claims to conserve — the symplectic
@@ -75,10 +77,12 @@ integrator libraries advance trajectories accurately and report
 aggregate diagnostics, and computer algebra systems compute exactly
 over finite fields and residue rings, including form-preserving
 groups in those settings. The published record also carries the
-foundations this work stands on — Rannou's idea seat, Earn and
-Tremaine's foundation work, Levesque and Verlet's trajectory-reversal
-seat, Syer and Tremaine's lattice dynamics, and the JANUS line of
-reversible integration. What none of those seats holds, on the
+foundations this work stands on — Rannou's idea seat [@rannou1974],
+Earn and Tremaine's foundation work [@earn_tremaine1992; @earn1994],
+Levesque and Verlet's trajectory-reversal seat
+[@levesque_verlet1993], Syer and Tremaine's lattice dynamics
+[@syer_tremaine1995], and the JANUS line of reversible integration
+[@rein_tamayo2018]. What none of those seats holds, on the
 record as searched and shown in the repository, is the census itself:
 individually executed integer symplectic Jacobians over the integers,
 each seat's Omega residual read at 0:1 and each inverse run home at
@@ -96,8 +100,8 @@ record.
 
 The design follows one rule: no step leaves the integers. Ratios are
 carried as exact numerator–denominator pairs, determinants are
-computed by fraction-free Bareiss elimination under Sylvester's
-identity so every division is exact, and a transformation is admitted
+computed by fraction-free Bareiss elimination [@bareiss1968] under
+Sylvester's identity [@sylvester1851] so every division is exact, and a transformation is admitted
 only through the gate order — it must stand in $SL(n, \mathbb{Z})$,
 its laws must meet at the resultant, its determinant must be exact,
 its Omega residual must read 0:1, and its inverse must run home at
@@ -105,7 +109,8 @@ its Omega residual must read 0:1, and its inverse must run home at
 evidence. Provenance is designed in, not added on: every result rides
 in an append-only ledger under the two-layer seal, corrections stand
 as new dated entries beside the originals and never as silent edits,
-and the repository prints a Merkle set anchor over its own file set
+and the repository prints a Merkle set anchor [@rfc6962] over its
+own file set
 so a reader can prove which bytes a claim was made over. The
 trade-off accepted is speed: exact integer arithmetic with per-seat
 verification is slower than float pipelines with aggregate checks.
@@ -119,8 +124,9 @@ replicated on any machine that runs Python 3.
 # Research impact statement
 
 The software's research record stands in public custody. The
-census-priority claim dossier is deposited on Zenodo (DOI:
-10.5281/zenodo.24122440; concept DOI: 10.5281/zenodo.24122439), and
+census-priority claim dossier [@simmons_symbit_dossier] is deposited
+on Zenodo (DOI: 10.5281/zenodo.24122440; concept DOI:
+10.5281/zenodo.24122439), and
 this repository — the claim's runnable second seat — has stood public
 since 12 November 2026. The release record (`RELEASE_RUN.md`)
 documents a fresh execution of the package from its staging copies

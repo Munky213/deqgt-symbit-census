@@ -7,16 +7,20 @@ NOT RUN -- the fence is printed on the seat's face and in the
 harness's own manifest).
 
 Execution path: the harness (benchmark.py from the 2026-12-10
-evidence package) needs RDKit for its element seat. This runner
-looks for an RDKit-carrying python among the desk's standing
-environments, copies the harness to a scratch directory (it writes
-its outputs beside itself), runs it there, and asserts: the printed
-manifest reads 118:118 PASS and 17:17 PASS, and the regenerated
-data files are byte-identical to the custody copies (SHA-256
-against the folder's own SHA256SUMS.txt). If no RDKit python
-stands on this machine, the seat degrades honestly: the custody
-files are digest-verified in place and the verdict is
-NOT RUNNABLE HERE -- custody verified, execution not claimed.
+evidence package) needs RDKit for its element seat. The harness and
+its three data files are packaged in this repository at
+proofs/fixtures/elemental/ (byte-identical to the custody copies;
+see PROVENANCE.md there) and are read from that relative path; the
+author's desk seat is the fallback. This runner looks for an
+RDKit-carrying python among the standing environments, copies the
+harness to a scratch directory (it writes its outputs beside
+itself), runs it there, and asserts: the printed manifest reads
+118:118 PASS and 17:17 PASS, and the regenerated data files are
+byte-identical to the custody copies (SHA-256 against the folder's
+own SHA256SUMS.txt). If no RDKit python stands on this machine, the
+seat degrades honestly: the custody files are digest-verified in
+place and the verdict is NOT RUNNABLE HERE -- custody verified,
+execution not claimed.
 """
 import json
 import re
@@ -29,8 +33,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from proof_common import (DESK, PASS, FAIL, NOT_RUNNABLE, result,
                           run_cmd, sha256_file, module_main)
 
-SRC = (DESK / "research_notes" / "chatgpt-evidence-2026-12-10" / "work"
-       / "electron_memory_research")
+from proof_common import ROOT
+_PACKAGED = (ROOT / "proofs" / "fixtures" / "elemental")
+_DESK_SEAT = (DESK / "research_notes" / "chatgpt-evidence-2026-12-10"
+              / "work" / "electron_memory_research")
+SRC = _PACKAGED if (_PACKAGED / "benchmark.py").exists() else _DESK_SEAT
 SUMS = {
     "benchmark.py": "e820acba168f20fc121886cb001cc0dfc8d5eeaff2e4b77e11de9bed86b7f515",
     "elements_118.csv": "ee5214b014cb767ca2747795730bc49547ac09c5a2594733d54cd77818b6aada",

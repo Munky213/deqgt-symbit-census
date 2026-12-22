@@ -10,7 +10,8 @@ from .exact import (ExactRatio, Power10, Measurement, ScaledState,
                     ModularRatioState, encode_scaled, encode_modular_ratio,
                     mediant)
 from .symbit import (Symbit, bareiss_det, unimodular_inverse, symplectic,
-                     canonical_omega, minor_step_scale, matrix_mirror_fold)
+                     canonical_omega, minor_step_scale, matrix_mirror_fold,
+                     census_verify)
 from .bridge import (Capture, Export, MacroWrapper, capture_any, capture_binary64,
                      capture_text, export_binary64, compatibility_observer)
 from .ledger import AuditLedger, GENESIS
@@ -26,6 +27,7 @@ __all__ = ['Refusal', 'EpsilonAssessment', 'MachineEpsilonLedger',
            'encode_scaled', 'encode_modular_ratio', 'mediant',
            'Symbit', 'bareiss_det', 'unimodular_inverse',
            'symplectic', 'canonical_omega', 'minor_step_scale', 'matrix_mirror_fold',
+           'census_verify',
            'Capture', 'Export', 'MacroWrapper',
            'capture_any', 'capture_binary64', 'capture_text', 'export_binary64',
            'compatibility_observer', 'AuditLedger', 'GENESIS',

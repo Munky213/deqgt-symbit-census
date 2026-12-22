@@ -81,7 +81,7 @@ ratios are written N:D, and no decimal stands in the desk's own voice.
 | `CITATION.cff` | Citation metadata. |
 | `CONTRIBUTING.md` | The replication route and the contribution standard: execute, don't trust; the dress rules for contributed records; the append-only custody rule. |
 | `.github/ISSUE_TEMPLATE/replication-report.md` | The replication report template: the gate order as a checklist, per-seat verdicts, the long evidence collapsed. |
-| `paper.md`, `paper.bib` | The JOSS paper and its bibliography (submission seated March 2027; named blanks stand where the record carries none). |
+| `paper.md`, `paper.bib` | The JOSS paper and its bibliography (submission seated past the journal's eligibility line: the repository stands public from 2026-11-12, the six-month line completes 2027-05-12, and the first day past it is 2027-05-13; the March 2027 seat printed here before the 2026-12-21 correction was premature under that rule and is superseded; named blanks stand where the record carries none). |
 | `CODE_OF_CONDUCT.md` | The conduct standard for everyone who takes part in this record. |
 | `exhibits/iqm-emerald-diligence/EXHIBIT.md` | Diligence exhibit: the desk's completed runs on IQM Emerald Resonance, counts booked whole, and the errors found in the vendor's own computation, at their own seats. |
 
@@ -90,7 +90,14 @@ vanishes silently: the two 2026-10-31 archive `.zip` files themselves
 (their full contents ride extracted, above) — binary files cannot ride
 a text snapshot push. Their SHA-256 values stand in the supplement
 record beside the deposit: DEQGT-Native-Execution-2026-10-31.zip
-`d1ea536b1c6e4be9709f1bd5ed6ffdaeaedd87b5b804d249`;
+`d1ea536b1c6e4be9709f1bd5ed6ffdaeaedd87b5b0805a8d766125f5b804d249`
+(corrected 2026-12-21: the value printed here before this
+correction ran 48:1 hexadecimal characters — a 16:1-character
+segment dropped in transcription. The full digest above is
+recomputed from the archive itself, held in the deposit-custody
+copy; its companion archive's printed digest below reproduces
+from its custody copy exactly, and the truncated printing's
+head and tail match this digest character for character);
 DEQGT-Exact-Ratio-Benchmark-2026-10-31.zip
 `281d13b9b4da90945106f3092cb52a0ef0c5e9d5f59fb6ff63ce58839106b13e`.
 
@@ -233,6 +240,69 @@ root it supersedes,
 remains the anchor of the set as it stood at the
 preparation-status correction, and reproduces from that set still.
 
+Restated again 2026-12-21, at the JOSS publication-readiness fix
+pass: the set grew past the anchor printed at the head of this
+section — the proof ledger and its observable system, the
+benchmark handoff, and the `proofs/` seats entered the tree
+without a restatement, and `MANIFEST.txt` itself had fallen
+behind the tree. In this correction `MANIFEST.txt` is completed
+to every tracked file (115:1), the nested package manifest's
+`pyproject.toml` entry is corrected to the digest of the file as
+it now stands (the superseded value preserved on that manifest's
+face), and `paper.bib` is replaced by the corrected bibliography
+in which the software is cited to its own archive. The root at
+the head of this section,
+
+**`89cf66dd720fdddcb0796cd32d125460dbc6a6aeef97e3ccecb7d571b2413ba0`**,
+
+remains the anchor of the set as it stood at the 2026-12-04
+software archive, 91:1 files under the rule; the desk recomputed
+it from that set on 2026-12-21 and it reproduces exactly. The
+root over the set as it now stands, 113:1 files under the rule
+(every tracked file except this `README.md` and `RELEASE_RUN.md`,
+in sorted order), computed by `merkle_root.py` at this
+restatement, is:
+
+**`ef813ea7dcd0bc30018343408ac11bd6975ebe74b82e5bbc8f771c18c3beb55d`**
+
+This restatement is staged in the desk's corrections entry of
+2026-12-21 and takes its seat when that entry lands; if the
+landed set differs from the set computed here, the root is
+re-struck over the landed set at the landing.
+
+Restated again 2026-12-21, at the Codex preflight fix pass (the
+same day's second pass): the modular lane's two files entered
+`framework_corrected/` from the record seats where they had always
+stood, so proof seats 6:1–7:1 and gate seat 5:1 now execute in this
+tree; the elemental harness and its data files were packaged at
+`proofs/fixtures/elemental/`; the corrected Gate 1 core stands
+beside the original handoff record in `benchmark_handoff/`; a CI
+workflow stands staged at `.github/workflows/proofs.yml`; the
+proof ledger grew by correction lines to 39:1 seats; and the
+package suite grew by 5:1 regression tests. The executed counts as
+this restatement is struck: Finite Assistant suite at 34:34 and
+the native package suite at 67:67, both OK — the 62:62 face in the
+2026-12-21 restatement above stands as the count of its own state,
+unedited. `MANIFEST.txt` is completed to every tracked file
+(126:1). The root over the set as it now stands, 124:1 files
+under the rule, computed by `merkle_root.py` and by an independent
+implementation in agreement at this restatement, is:
+
+**`c6ed1270a55e702638492fe92c46822a0e526b71437c3fb58295ed4db827d8cf`**
+
+The root it supersedes,
+`ef813ea7dcd0bc30018343408ac11bd6975ebe74b82e5bbc8f771c18c3beb55d`,
+remains the anchor of the corrected 113:1 set of the morning's
+pass, and the root
+`c75539b531e4502b2b74071c468df03984b9ae82d30959114595266f8931dfa4`
+remains the anchor of the uncorrected set at `f8adbfbd`; the two
+differ at exactly 3:1 leaves — `MANIFEST.txt`, the nested
+`MANIFEST.sha256`, and `paper.bib` — the leaf sets being identical
+at 113:1. All three roots were recomputed by both implementations
+in this pass and reproduce exactly. This restatement takes its
+seat when the branch carrying it lands; if the landed set differs,
+the root is re-struck over the landed set at the landing.
+
 The root proves set membership of retained bytes at that state; it
 does not prove the set is whole (completeness is counted separately),
 and it does not replace the append-only chain, which proves order.
@@ -246,7 +316,16 @@ rides in machine-readable form in `CITATION.cff`):
 
 > Hans Lee Simmons. *SYMBIT — True Jacobian, Omega Reversible:
 > Integer Symplectic Conservation, with the Legacy Macro Wrapper.*
-> Zenodo, 2026-11-12. DOI: 10.5281/zenodo.24122440
-> (concept DOI: 10.5281/zenodo.24122439).
+> Zenodo. DOI: 10.5281/zenodo.24841424
+> (concept DOI: 10.5281/zenodo.24841423).
 > Code: https://github.com/Munky213/deqgt-symbit-census
 > Licence: Apache License 2.0.
+
+The census-priority claim itself is cited to its own deposit, not
+to the software archive: Hans Lee Simmons, *The Census-Priority
+Claim Dossier — First Found, With the Search Shown*, Zenodo,
+DOI: 10.5281/zenodo.24122440 (concept DOI:
+10.5281/zenodo.24122439). Earlier printings of this section
+carried the dossier DOI in the software citation; the two
+deposits stand distinguished from 2026-12-17, answering the
+read-only audit of that date.

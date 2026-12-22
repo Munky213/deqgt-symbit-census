@@ -150,6 +150,22 @@ def matrix_mirror_fold(a: Matrix) -> tuple[Matrix, Matrix]:
     return a, inverse
 
 
+def census_verify(symbit: 'Symbit', state: State) -> dict:
+    """The census seat: strict mode is required, never optional.
+
+    A census claim (a counted population of maps carrying the symplectic
+    invariant) may only be booked from a Symbit admitted with
+    require_symplectic=True. Any other admission is refused here, so a
+    default-path verify() can never be spent as a census result
+    (correction of 2026-12-21, preflight check 3).
+    """
+    if not symbit.require_symplectic:
+        raise Refusal('ERR_SYMPLECTIC',
+                      'census verification requires strict admission '
+                      '(require_symplectic=True)')
+    return symbit.verify(state)
+
+
 def _serialized(z) -> list[str]:
     return [str(n) for n in z]
 
@@ -190,6 +206,11 @@ class Symbit:
 
     def inverse(self, transformed: State) -> State:
         transformed = tuple(_int(n) for n in transformed)
+        if len(transformed) != len(self.b):
+            raise Refusal('ERR_MATRIX',
+                          'state length %d:1 does not match the map dimension '
+                          '%d:1; no coordinate is dropped silently'
+                          % (len(transformed), len(self.b)))
         delta = tuple(x - y for x, y in zip(transformed, self.b))
         return mat_vec(self.inverse_matrix, delta)
 
@@ -244,17 +265,34 @@ class Symbit:
         residual = tuple(a - b for a, b in zip(recovered, state))
         if any(residual):
             raise Refusal('ERR_INVERSE', 'round-trip recovery nonzero')
+        if self.require_symplectic:
+            # Admission already enforced the form; the report carries the
+            # computed result, and the invariant covers both seats.
+            form = symplectic(self.A)
+            invariant = 'PASS'
+            scope = 'round trip and symplectic form, both tested'
+        else:
+            # The form seat is NOT claimed on this path. The report says so
+            # on its face: a determinant-1:1 map whose form fails must never
+            # ride out of verify() as an unqualified invariant PASS
+            # (correction of 2026-12-21, preflight check 3).
+            form = None
+            invariant = 'PASS — ROUND TRIP ONLY'
+            scope = ('round trip tested; symplectic form NOT tested on this '
+                     'path — census claims require census_verify() or '
+                     'require_symplectic=True admission')
         return {
             'input': _serialized(state),
             'matrix': [_serialized(row) for row in self.A],
             'bias': _serialized(self.b),
             'determinant': f'{self.determinant}:1',
             'symplectic_required': self.require_symplectic,
-            'symplectic_pass': symplectic(self.A) if self.require_symplectic else None,
+            'symplectic_pass': form,
+            'invariant_scope': scope,
             'mirror_named': self.named_mirror,
             'transformed': _serialized(transformed),
             'inverse_matrix': [_serialized(row) for row in unimodular_inverse(self.A, self.determinant)],
             'recovered': _serialized(recovered),
             'residual': [f'{x}:1' for x in residual],
-            'invariant': 'PASS',
+            'invariant': invariant,
         }

@@ -2,6 +2,23 @@
 
 An ExactRatio retains the declared denominator and numerator *as entered*.
 Equality is by exact integer cross products; reduction is explicit, not silent.
+
+CLAIM SCOPING (correction of 2026-12-21, preflight check 2) — two seats,
+never merged:
+
+* VALUE equality is what ExactRatio.__eq__ decides, by cross products.
+  Repeated addition and subtraction on the free pair preserves the value
+  exactly and does NOT preserve the pair: starting at 1:1 and adding then
+  subtracting 1:d a thousand times returns the pair d^2000:d^2000 — value
+  equal to 1:1, pair identity 0:1. No claim in this package may spend a
+  value-equality result as a state-recovery (pair-identity) result.
+* PAIR identity (state recovery of the representation itself) is
+  supported only where the representation is fixed before the arithmetic:
+  the fixed-scale seats (ScaledState / encode_scaled, where the cell at a
+  declared scale steps by whole cells and returns to the identical pair),
+  the modular seats (ModularRatioState, which retains word, count, scale
+  and residual), and the capture records (bridge.Capture, which retains
+  the source spelling). A claim must name which seat it rides.
 """
 from __future__ import annotations
 from dataclasses import dataclass

@@ -1,19 +1,35 @@
 # DEQGT Symbit review candidate: hashes of named package files; no signing claim.
+# Correction 2026-12-21 (JOSS audit fix pass): the pyproject.toml entry below was
+# struck before the 2026-12-04 nested-license correction changed that file's bytes.
+# Superseded recorded value, preserved: d14e8d1ece79a1736793a3e0a6a5a098c1d4b8a1f8003a31e783147cb045923c
+# Fresh value, computed from the tree at HEAD f8adbfbd: 5475b25b453a6330bf31f18384a0f68fa240acfce65e0a43579947939c02c027
+# A full rehash of every entry in this manifest on 2026-12-21 found this the only mismatch (28:29 matched).
+# Correction 2026-12-21 (JOSS preflight fix pass 2): five entries restruck
+# after the preflight code corrections — README.md (gate-order scope note),
+# deqgt_symbit/__init__.py (census_verify export), deqgt_symbit/exact.py
+# (claim-scoping statement), deqgt_symbit/symbit.py (inverse length check,
+# verify() invariant scoping, census_verify), tests/test_wrapper.py (five
+# regression tests). Superseded values, preserved:
+#   README.md superseded acddff995978615dec2c7269600beed48f050f341c7bf40aa217b771f71be986
+#   deqgt_symbit/__init__.py superseded 4d9a7e2359c611aff1de9d767b5ea87e9c638384df86d417601cc5fca9e49a51
+#   deqgt_symbit/exact.py superseded a2451fa33260b7deb00773db7f0294cd3bced828677186af182849fd4e6187e1
+#   deqgt_symbit/symbit.py superseded 629caeb7a34706b97dc30541fe9ef39934d85fa2f314c4602afc3bc429f6df1f
+#   tests/test_wrapper.py superseded 5a3babd2a1655782dcf6f5f817eb040fc84b550d891b180d4e4c12030f6528d3
 eb50e6c9d43dd6998a02eacacba485a0223a8766f1fb0691cdb8edbb46880ec2  .gitignore
 9f8691338fd265d3b9bccdebbed88635b18432b7358e8821e57acf2e435d8179  ENVIRONMENT.txt
 b81cf1c7125c850f075bf8757b8d15212bb5b07ce34d537691dedcf4936e3806  INTEGRATION.md
 3c12a088e73d967709d500833f0422a100b549b423c6074970eca8cb0e463cda  Invoke-DeqgtSymbit.ps1
-acddff995978615dec2c7269600beed48f050f341c7bf40aa217b771f71be986  README.md
+643547b3e19412d375317bb148fa1f3e7934b3a93db9c9bb20166ac263c21908  README.md
 d9e11609d7f02c4b5dafb6614d42e3cd9cabce1b78d2e582f60490aadb9d9480  RELEASE_NOTES.md
 4c768360da5dbb794511c10c678446fde6bfbc64b74c3517692f7216f69aea37  VERIFICATION.md
-4d9a7e2359c611aff1de9d767b5ea87e9c638384df86d417601cc5fca9e49a51  deqgt_symbit/__init__.py
+f39ab5a0eb62949931448b134cfab04d314b061a19579f2108a0a92c3aae51b8  deqgt_symbit/__init__.py
 951cc6d4b0b793e62306e43e5559ed504d8752dfa79b2f1b81ba34519d0ced6e  deqgt_symbit/__main__.py
 793fce50749682a74533f5162fea0a37bf57127c88c471c24bbcb54b1e41d2a8  deqgt_symbit/bridge.py
 585ef2909f32e9f23bdc410d4f3e454d2f80cc2c92150d1021fbe0dce3fa5ef9  deqgt_symbit/errors.py
-a2451fa33260b7deb00773db7f0294cd3bced828677186af182849fd4e6187e1  deqgt_symbit/exact.py
+dfe8fa5474734180d02f51c882a63ba1c2811a9f39338a40766bc4d21094fa2b  deqgt_symbit/exact.py
 d8d1cff8ca53c1c08b971ecd8f90bc2837918062d754d59eabcdcae6e2486fce  deqgt_symbit/ledger.py
 a593fdbfc8421582ec5c4e47615de76328ffa2dd6e1375de08891e48b028ffbc  deqgt_symbit/patterns.py
-629caeb7a34706b97dc30541fe9ef39934d85fa2f314c4602afc3bc429f6df1f  deqgt_symbit/symbit.py
+df74c19d7f793b6df8c0acf0c13d4ec1360a2348151d9761f4bfda6bf2013189  deqgt_symbit/symbit.py
 2da960af5b498ffaa82fe1337efaf8b8e3de3c79d3eb5b80aaec7bc096d9cba1  evidence/demo-ledger.jsonl
 2d5616bb233f2c3588530675c32ead0561dc9fc1709031c97ef17656cf12f190  evidence/demo-results.json
 7bfc5bfb3fe2e5e3da63a96b88b7899da742dc649968f2703c73afb660348c70  evidence/test-run.txt
@@ -21,8 +37,8 @@ a593fdbfc8421582ec5c4e47615de76328ffa2dd6e1375de08891e48b028ffbc  deqgt_symbit/p
 88aa90a74b6db018b340539175aec645661fc33433fd31792367e16fe1cb7691  provenance/LegacyMacroBridge_2026-10-19_UNMODIFIED.py
 ef3f30a58a9892059c77f49e87870875c2c9b08f8767d519d0eef2506e9c020f  provenance/Standard-Legacy-Native-Spec_UNMODIFIED.md
 6f09502be5c1e90e3570bfc3c8e54c586fae70496f7c2dd02b322aa85618d4fc  provenance/Symbit-Agent-Whitepaper_UNMODIFIED.md
-d14e8d1ece79a1736793a3e0a6a5a098c1d4b8a1f8003a31e783147cb045923c  pyproject.toml
-5a3babd2a1655782dcf6f5f817eb040fc84b550d891b180d4e4c12030f6528d3  tests/test_wrapper.py
+5475b25b453a6330bf31f18384a0f68fa240acfce65e0a43579947939c02c027  pyproject.toml
+fa67788f3ef8f54a65ba90fdbf8e3b3d85f0c5d340f1b7267cea99d5705fc9a1  tests/test_wrapper.py
 d3eee7e48fb19f02d715622cac3e99640d9c7b0b0c6766e5caa0662599c9c353  verify_manifest.py
 d984b808a877d5a0f12c1870ac9abdc77249241dc4dcbf54e4cdc07898d91deb  deqgt_symbit/guardrail.py
 6c4373653d8fdfbe2ca88319de29131e0f1ca8e563207049f89c3121892b2d7b  deqgt_symbit/epsilon.py

@@ -1,17 +1,153 @@
-% --- Verified: the software's own archive seat, from CITATION.cff ---
-@article{simmons_symbit_census,
-  author  = {Simmons, Hans Lee},
-  title   = {SYMBIT — True Jacobian, Omega Reversible: Integer Symplectic Conservation, with the Legacy Macro Wrapper},
-  year    = {2026},
+% paper.bib -- corrected whole file (JOSS readiness corrections, 2026-12-11).
+% Replaces the file at repository HEAD, which carried one active entry
+% (the claim dossier's DOI, labelled as the software's archive seat)
+% and six commented placeholders. Here the software is cited to the
+% software archive, the dossier is cited separately for the claim, and
+% every predecessor seat the paper names carries a real entry.
+% Entries marked VERIFY carry only what the desk's record or the
+% primary sources in front of it verify; confirm the flagged field
+% against the original before submission -- nothing here is invented.
+
+@software{simmons_symbit_software,
+  author    = {Simmons, Hans Lee},
+  title     = {SYMBIT — True Jacobian, Omega Reversible: Integer Symplectic Conservation, with the Legacy Macro Wrapper},
+  year      = {2026},
   publisher = {Zenodo},
-  doi     = {10.5281/zenodo.24122440},
-  url     = {https://doi.org/10.5281/zenodo.24122440}
+  version   = {1.0.0},
+  doi       = {10.5281/zenodo.24841424},
+  url       = {https://doi.org/10.5281/zenodo.24841424},
+  note      = {Software archive deposit (concept DOI: 10.5281/zenodo.24841423). Code: https://github.com/Munky213/deqgt-symbit-census}
 }
 
-% --- NAMED BLANKS (one per predecessor seat the repository names) ---
-% @blank{rannou_seat}        — Rannou's idea seat, as named in README.md
-% @blank{earn_tremaine}      — Earn & Tremaine, foundation seat
-% @blank{levesque_verlet}    — Levesque & Verlet, trajectory-reversal seat
-% @blank{syer_tremaine}      — Syer & Tremaine, lattice dynamics seat
-% @blank{janus_foil}         — JANUS, fenced foil seat
-% @blank{joss_paper_format}  — Journal of Open Source Software, paper format guide (joss.readthedocs.io)
+@misc{simmons_symbit_dossier,
+  author    = {Simmons, Hans Lee},
+  title     = {The DEQGT Symbit Census — Census-Priority Claim Dossier},
+  year      = {2026},
+  publisher = {Zenodo},
+  doi       = {10.5281/zenodo.24122440},
+  url       = {https://doi.org/10.5281/zenodo.24122440},
+  note      = {The census-priority claim dossier (concept DOI: 10.5281/zenodo.24122439). Cited for the claim, not for the software.}
+}
+
+@article{bareiss1968,
+  author  = {Bareiss, Erwin H.},
+  title   = {Sylvester's Identity and Multistep Integer-Preserving Gaussian Elimination},
+  journal = {Mathematics of Computation},
+  volume  = {22},
+  number  = {103},
+  pages   = {565--578},
+  year    = {1968},
+  doi     = {10.1090/S0025-5718-1968-0226829-0}
+}
+
+% VERIFY: Sylvester's determinant identity in its original 1851 seat.
+% The identity itself is carried in the title and proof of Bareiss
+% (1968) above; confirm this entry's journal and page seat against
+% the original before submission.
+@article{sylvester1851,
+  author  = {Sylvester, James Joseph},
+  title   = {On a Remarkable Discovery in the Theory of Canonical Forms and of Hyperdeterminants},
+  journal = {Philosophical Magazine},
+  year    = {1851},
+  note    = {Original seat of the determinant identity Bareiss (1968) builds on; journal series and pages to be confirmed before submission.}
+}
+
+% Rannou (1974) is named by Earn (1994) as the first elimination of
+% round-off error in area-preserving plane maps. Cited here at the
+% size the citing source verifies.
+@misc{rannou1974,
+  author = {Rannou, Fernand},
+  title  = {On the elimination of round-off error in area-preserving plane maps},
+  year   = {1974},
+  note   = {As cited in Earn (1994); the first area-preserving lattice maps.}
+}
+
+@article{earn_tremaine1992,
+  author  = {Earn, David J. D. and Tremaine, Scott},
+  title   = {Exact Numerical Studies of Hamiltonian Maps — Iterating without Roundoff Error},
+  journal = {Physica D: Nonlinear Phenomena},
+  volume  = {56},
+  pages   = {1--22},
+  year    = {1992}
+}
+
+@incollection{earn1994,
+  author    = {Earn, David J. D.},
+  title     = {Symplectic Integration without Roundoff Error},
+  booktitle = {Ergodic Concepts in Stellar Dynamics},
+  series    = {Lecture Notes in Physics},
+  volume    = {430},
+  pages     = {122--130},
+  publisher = {Springer},
+  year      = {1994},
+  note      = {arXiv:astro-ph/9408024}
+}
+
+% VERIFY journal/pages before submission; the seat itself — the first
+% bit-reversible molecular-dynamics integrator — is stated in Rein &
+% Tamayo (2018).
+@article{levesque_verlet1993,
+  author  = {Levesque, Dominique and Verlet, Loup},
+  title   = {Molecular Dynamics and Time Reversibility},
+  journal = {Journal of Statistical Physics},
+  year    = {1993},
+  note    = {Journal volume and pages to be confirmed before submission.}
+}
+
+% Carried at the repository's own naming (the lattice-dynamics seat);
+% VERIFY the full citation against the original before submission.
+@misc{syer_tremaine1995,
+  author = {Syer, D. and Tremaine, Scott},
+  title  = {Lattice dynamics seat, as named in the repository},
+  year   = {1995},
+  note   = {Placeholder title at the repository's own naming; replace with the original's title, journal and pages before submission.}
+}
+
+@article{rein_tamayo2018,
+  author  = {Rein, Hanno and Tamayo, Daniel},
+  title   = {{JANUS}: A Bit-Wise Reversible Integrator for N-Body Dynamics},
+  journal = {Monthly Notices of the Royal Astronomical Society},
+  volume  = {473},
+  number  = {3},
+  pages   = {3351--3357},
+  year    = {2018},
+  note    = {arXiv:1704.07715}
+}
+
+@misc{rfc8785,
+  author = {Rundgren, Anders and Jordan, Ben},
+  title  = {{JSON} Canonicalization Scheme ({JCS})},
+  series = {RFC 8785},
+  year   = {2020},
+  url    = {https://www.rfc-editor.org/rfc/rfc8785}
+}
+
+@misc{rfc8949,
+  author = {Bormann, Carsten and Hoffman, Paul},
+  title  = {Concise Binary Object Representation ({CBOR})},
+  series = {RFC 8949},
+  year   = {2020},
+  url    = {https://www.rfc-editor.org/rfc/rfc8949}
+}
+
+@misc{rfc6962,
+  author = {Laurie, Ben and Langley, Adam and Kasper, Emilia},
+  title  = {Certificate Transparency},
+  series = {RFC 6962},
+  year   = {2013},
+  url    = {https://www.rfc-editor.org/rfc/rfc6962}
+}
+
+@misc{joss_submitting,
+  author = {{Journal of Open Source Software}},
+  title  = {Submitting a Paper to JOSS — Submission and Desk-Review Guidance},
+  url    = {https://joss.readthedocs.io/en/latest/submitting.html},
+  note   = {Accessed 2026-12-11. Source of the six-month public-history gate and the paper requirements applied in the readiness audit.}
+}
+
+@misc{joss_paper_format,
+  author = {{Journal of Open Source Software}},
+  title  = {JOSS Paper Format and Review Criteria},
+  url    = {https://joss.readthedocs.io/en/latest/paper.html},
+  note   = {Accessed 2026-12-11.}
+}

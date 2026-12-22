@@ -59,6 +59,28 @@ A stub verifies the custody digests the ledger carries and prints
 reader's machine. Custody verified; execution not claimed. A digest
 mismatch is a FAIL everywhere in this system, stubs included.
 
+## Seat classes and the release-claim scope (2026-12-21)
+
+Every seat is booked in one of two classes, printed beside its
+verdict by the runner and counted separately in its summary:
+
+- **PUBLIC CORE** — the instrument stands in this repository and the
+  seat executes from the repository alone (seats 1–10, 12–14,
+  31–32, 34 as observed against the tree).
+- **OPTIONAL EVIDENCE** — the instrument or record stands at a
+  custody seat on the author's desk: seats 11, 15–30, 33. These
+  seats are evidence, not public executions, and no release claim
+  may spend them as public results.
+
+The verified release claim of this repository covers the PUBLIC
+CORE seats only. Two scoping fences ride with it, stated plainly:
+the Rhind engine revision (seat 34) stands **outside** the verified
+release claim — the engine file is not in custody, only patch
+instructions are prepared, and no revision can be struck against an
+absent file; and the CI seat (32) is staged as a workflow file in
+the tree and stands OPEN until the workflow has run on the public
+repository under the author's Workflows permission.
+
 ## Appending a seat (the append-only law)
 
 The ledger grows by new lines only:

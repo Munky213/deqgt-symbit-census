@@ -191,6 +191,32 @@ A refusal is an explicit **typed boundary**, not an implicit zero value. Zero it
 - `provenance/` contains supplied documents with historical figures, hypotheses, and preliminary safety claims. Keeping those sources does not independently validate their scientific conclusions or accident attributions.
 - `MANIFEST.sha256` allows inspection of unchanged package bytes. It is an identity manifest, not a signature or an independent scientific validation.
 
+## Gate-order scope (correction of 2026-12-21, preflight check 3)
+
+The gate order MEASURE → ENCODE → TRANSFORM → COMPUTE → INVERSE → VERIFY
+is enforced, seat by seat, only on the executable paths named here:
+
+- **Strict admission** (`Symbit(..., require_symplectic=True)`,
+  `MacroWrapper.admit(..., require_symplectic=True)`): determinant,
+  Bareiss inverse, and the symplectic form test AᵀΩA = Ω all run at
+  admission; a form failure refuses with `ERR_SYMPLECTIC` before any
+  transformation.
+- **Census verification** (`deqgt_symbit.census_verify`): refuses any
+  Symbit not strictly admitted. A census claim may be booked from this
+  seat only. `fold_trips` and the geometry composition paths
+  (`compose_symplectic`, `build_modular_lookup`) likewise require strict
+  admission.
+- **Default verification** (`Symbit.verify` without strict admission)
+  tests the round trip only. Its report carries the scoped invariant
+  `PASS — ROUND TRIP ONLY` and states on its face that the form was not
+  tested; it must never be spent as a symplectic or census result.
+- **Boundary paths, marked separately from integer arithmetic:**
+  binary64 capture (`capture_binary64`), binary64 export assessment
+  (`assess_binary64` / `export_binary64`), and the float-kernel transfer
+  seat (`float_kernel.py`) are the only seats where a float is formed;
+  each books its exact residual. No float is formed on the integer
+  arithmetic paths (`exact.py`, `symbit.py`, `geometry.py`).
+
 ## Review and release
 
 This is a new **additive** implementation, not a destructive replacement of `LegacyMacroBridge.py`. It is not reconciled against the complete September DEQGT repository. Unseen October runtime modules, parameter tables, host APIs, and machine integration interfaces still require independent reconciliation and integration tests before any reproducible runtime release or Zenodo publication claim.

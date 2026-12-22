@@ -15,7 +15,7 @@ from deqgt_symbit import (
     GuardedInteger, OverflowGuard, MachineEpsilonLedger,
     parse_transfer_json,
     build_modular_lookup, compose_symplectic, origami_shear, rubik_permutation,
-    Symbit, bareiss_det, unimodular_inverse, symplectic,
+    Symbit, bareiss_det, unimodular_inverse, symplectic, census_verify,
     capture_binary64, capture_text, export_binary64, AuditLedger,
     MacroWrapper, compatibility_observer, minor_step_scale, matrix_mirror_fold,
 )
@@ -128,6 +128,39 @@ class ExactTests(unittest.TestCase):
         with self.assertRaises(Refusal):
             ExactRatio(True, 1)
 
+    def test_value_equality_is_not_pair_identity(self):
+        # Correction of 2026-12-21, preflight check 2: the free pair
+        # preserves the VALUE through a thousand add/subtract cycles
+        # and does NOT preserve the pair — the returned pair is
+        # d^2000:d^2000. Both faces are asserted so neither can be
+        # spent as the other.
+        for d in (3, 7, 10):
+            x = ExactRatio(1, 1)
+            step = ExactRatio(1, d)
+            for _ in range(1000):
+                x = x + step
+            for _ in range(1000):
+                x = x - step
+            self.assertEqual(x, ExactRatio(1, 1))  # value equality
+            self.assertEqual((x.numerator, x.denominator),
+                             (d ** 2000, d ** 2000))  # the grown pair
+            self.assertNotEqual((x.numerator, x.denominator), (1, 1))
+
+    def test_fixed_scale_pair_identity(self):
+        # The fixed-scale seat supports pair identity: the cell at a
+        # declared scale steps by whole cells and returns to the
+        # identical (cell, scale) pair.
+        for d in (3, 7, 10):
+            coded = encode_scaled(ExactRatio(1, 1), d)
+            self.assertEqual((coded.cell, coded.scale), (d, d))
+            cell = coded.cell
+            for _ in range(1000):
+                cell += 1  # each whole cell at scale d is exactly 1:d
+            self.assertEqual(cell, d + 1000)
+            for _ in range(1000):
+                cell -= 1
+            self.assertEqual((cell, coded.scale), (d, d))
+
 
 class MatrixTests(unittest.TestCase):
     def test_det_basics(self):
@@ -159,6 +192,46 @@ class MatrixTests(unittest.TestCase):
         with self.assertRaises(Refusal) as cm:
             Symbit(trap, (0, 0, 0, 0), require_symplectic=True)
         self.assertEqual(cm.exception.code, 'ERR_SYMPLECTIC')
+
+    def test_default_verify_scopes_its_invariant(self):
+        # Correction of 2026-12-21, preflight check 3: on the default
+        # path the same trap's verify() once returned an unqualified
+        # invariant PASS with the form test unset. The report must now
+        # scope itself on its face.
+        trap = ((1, 1, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
+        report = Symbit(trap, (0, 0, 0, 0)).verify((1, 2, 3, 4))
+        self.assertEqual(report['invariant'], 'PASS — ROUND TRIP ONLY')
+        self.assertIsNone(report['symplectic_pass'])
+        self.assertIn('NOT tested', report['invariant_scope'])
+        strict = Symbit(((1, 0, 1, 0), (0, 1, 0, 1), (0, 0, 1, 0),
+                         (0, 0, 0, 1)), (0, 0, 0, 0),
+                        require_symplectic=True).verify((1, 2, 3, 4))
+        self.assertEqual(strict['invariant'], 'PASS')
+        self.assertTrue(strict['symplectic_pass'])
+
+    def test_census_verify_requires_strict_admission(self):
+        trap = ((1, 1, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1))
+        with self.assertRaises(Refusal) as cm:
+            census_verify(Symbit(trap, (0, 0, 0, 0)), (1, 2, 3, 4))
+        self.assertEqual(cm.exception.code, 'ERR_SYMPLECTIC')
+        good = Symbit(((1, 0, 1, 0), (0, 1, 0, 1), (0, 0, 1, 0),
+                       (0, 0, 0, 1)), (0, 0, 0, 0), require_symplectic=True)
+        self.assertEqual(census_verify(good, (1, 2, 3, 4))['invariant'],
+                         'PASS')
+
+    def test_inverse_rejects_unequal_lengths(self):
+        # Correction of 2026-12-21, preflight check 4: the bias
+        # subtraction zipped before checking dimension, so a longer
+        # state lost its extra coordinate silently.
+        s = Symbit(((1, 1), (0, 1)), (0, 0))
+        self.assertEqual(s.forward((113, 226)), (339, 226))
+        with self.assertRaises(Refusal) as cm:
+            s.inverse((339, 226, 17))  # longer: the 17 has no seat
+        self.assertEqual(cm.exception.code, 'ERR_MATRIX')
+        with self.assertRaises(Refusal) as cm:
+            s.inverse((339,))  # shorter
+        self.assertEqual(cm.exception.code, 'ERR_MATRIX')
+        self.assertEqual(s.inverse((339, 226)), (113, 226))
 
     def test_4d_symplectic(self):
         m = ((1, 0, 1, 0), (0, 1, 0, 1), (0, 0, 1, 0), (0, 0, 0, 1))
