@@ -65,10 +65,10 @@ Every seat is booked in one of two classes, printed beside its
 verdict by the runner and counted separately in its summary:
 
 - **PUBLIC CORE** — the instrument stands in this repository and the
-  seat executes from the repository alone (seats 1–10, 12–14,
-  31–32, 34 as observed against the tree).
+  seat executes from the repository alone (seats 1–5, 7–10, 12–14,
+  31–32, 34 and 40–43 as observed against the tree, subject to the open items below).
 - **OPTIONAL EVIDENCE** — the instrument or record stands at a
-  custody seat on the author's desk: seats 11, 15–30, 33. These
+  custody seat on the author's desk: seats 6, 11, 15–30, 33. These
   seats are evidence, not public executions, and no release claim
   may spend them as public results.
 
@@ -130,3 +130,29 @@ whose every seat a reviewer can run.
 
 Zero decimals throughout: every figure in the ledger and in the
 runners' output rides as an integer or an exact ratio.
+
+## Public modular benchmark — 2026-12-21
+
+From the repository root with Python 3.12:
+
+```sh
+python3 framework_corrected/reviewer_modular_census.py
+python3 proofs/seat_modular_lane.py
+```
+
+Seat 7 keeps the 304 and 102 bundled cases. Seats 40–42 add 927
+new reproducible cases in three separately graded families: dense,
+singular, and row-swapped triangular matrices. Each determinant is
+checked by modular computation, exact Bareiss, and an independently
+implemented rational-elimination oracle. The row-swapped family also
+has a determinant from the signed product of the original diagonal.
+Seat 43 deliberately offsets the expected determinant by one for
+each of those same 927 matrices. Do not count those challenges as
+another 927 distinct matrices. A wrong result exits nonzero.
+
+Seat 6 is the historical widened-fixture replay. When the original
+fixture is available with verified provenance it can be placed at
+`framework_corrected/fixtures/widened-bareiss-927.json`; until then,
+the public runner prints NOT RUNNABLE HERE rather than PASS. A
+present, incorrect or malformed fixture fails. The new cases are
+not the historical fixture, even though the sample sizes match.

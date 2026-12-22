@@ -121,6 +121,13 @@ second design constraint: Python standard library only, no package
 index installs, no network at run time, so the census can be
 replicated on any machine that runs Python 3.
 
+The public verification command and its dependency notes are in
+`PROOFS_README.md`. The public modular determinant checks use bundled
+and seeded cases. The historical widened census is separate and is
+not required for the public run: its original input fixture is not
+included. A missing fixture is reported as unavailable, not as a
+passing result.
+
 # Research impact statement
 
 The software's research record stands in public custody. The

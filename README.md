@@ -151,7 +151,19 @@ The full replication route — every seat, in order, with the report
 filed through the replication issue template — stands in
 [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
+## Reviewer quick check
+
+With Python 3.12, run `python3 proofs/seat_modular_lane.py` from
+the checkout. It reports the 406 bundled determinant comparisons,
+927 new seeded comparisons, and 927 deliberately wrong expected
+results. The history-dependent fixture check is labelled separately.
+See [the proof runner guide](PROOFS_README.md) for the full suite and
+its RDKit extension. The snapshot and benchmark are not a JOSS
+eligibility decision.
+
 ## The set anchor
+
+Current reviewer-benchmark tree: **`7bf19bedbb9e5c482b8b6c098cc30c1a4f41ae83fe7778c309875041e17122d1`** over 125:1 paths. The earlier roots below are historical.
 
 Merkle root over the exact pushed file set of this repository,
 computed by `merkle_root.py`, excluding `README.md` and

@@ -114,8 +114,8 @@ def hadamard8():
     return H
 
 
-def census_a():
-    fx = json.loads(FIXTURE.read_text())
+def census_a(fixture=FIXTURE):
+    fx = json.loads(fixture.read_text())
     cases = fx["cases"]
     agree = 0
     chan_hist = {}

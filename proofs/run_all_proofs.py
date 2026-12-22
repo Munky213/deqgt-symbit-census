@@ -58,13 +58,13 @@ MODULES = [
 CORE = "PUBLIC CORE"
 OPTIONAL = "OPTIONAL EVIDENCE"
 # Seats whose instruments or records stand at desk custody seats:
-# 11 (revised fold script), 15 (hand-in dossier verifier), 16-21
+# 6 (unshipped historical fixture), 11 (revised fold script), 15 (hand-in dossier verifier), 16-21
 # (solved Lean file), 22-25 (desk executions), 26-29 (external
 # bundles and hardware records), 30 (IBM gate record), 33 (solved
 # notary). Every other seat executes from this repository alone;
 # seats 13-14 joined the core on 2026-12-21 when their fixtures were
 # packaged into proofs/fixtures/elemental/.
-OPTIONAL_SEATS = {11, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
+OPTIONAL_SEATS = {6, 11, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
                   26, 27, 28, 29, 30, 33}
 
 

@@ -1,47 +1,45 @@
 #!/usr/bin/env python3
-"""Ledger seats 6 and 7 -- the widened census and the modular lane.
-
-Runs framework_corrected/test_modular_bareiss.py, the proof census
-of the CRT/RNS determinant lane, and asserts on its printed totals:
-the 927:927 widened census re-run three ways (lane : fixture record
-: monolithic Bareiss), the 304:304 ceiling case at n = 8:1 and the
-255:1 entry bound, and the 102:102 census at n = 16:1 -- total
-1333:1333 exact at residual 0:1. The harness prints and exits zero
-regardless; the totals are asserted here.
-"""
-import re
+"""Public modular checks and separately labelled historical fixture replay."""
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from proof_common import ROOT, PASS, FAIL, result, run_cmd, module_main
+from proof_common import ROOT, PASS, FAIL, NOT_RUNNABLE, result, module_main
+
+LANE = ROOT / "framework_corrected"
+FIXTURE = LANE / "fixtures" / "widened-bareiss-927.json"
+sys.path.insert(0, str(LANE))
+from test_modular_bareiss import census_a, census_b, census_c
+from reviewer_modular_census import run_census
+
+
+def counted(seat, actual, expected, note, first_failure=None):
+    if first_failure is not None:
+        note += f"; first failure: {first_failure!r}"
+    ok = actual == expected
+    return result(seat, f"{actual[0]}:{actual[1]}", f"{expected[0]}:{expected[1]}",
+                  "0:1" if ok else "1:1", PASS if ok else FAIL, note)
 
 
 def run():
-    code, out = run_cmd(
-        [sys.executable, ROOT / "framework_corrected" / "test_modular_bareiss.py"],
-        cwd=ROOT / "framework_corrected", timeout=1200)
-    total = re.search(r"TOTAL modular lane proof census: (\d+):(\d+) exact", out)
-    results = []
-    ok = bool(total) and total.group(1) == total.group(2) == "1333"
-    results.append(result(
-        "7 modular lane proof census",
-        "%s:%s exact" % total.groups() if total else "no total printed",
-        "1333:1333 exact, residual 0:1",
-        "0:1" if ok else "1:1",
-        PASS if ok else FAIL,
-        "seal 22a50317… (oaert-open-seats-solve-2026-12-10)",
-    ))
-    census_ok = "927:927" in out
-    results.append(result(
-        "6 widened Bareiss census (through the lane)",
-        "927:927 three-way agreement" if census_ok else "census line absent",
-        "927:927 (lane : fixture record : monolithic)",
-        "0:1" if census_ok else "1:1",
-        PASS if census_ok else FAIL,
-        "the staged 64-bit runner's disqualification at 924:927 rides the record",
-    ))
-    return results
+    if FIXTURE.is_file():
+        original = counted("6 widened Bareiss fixture replay", census_a(FIXTURE),
+                           (927, 927), "execution only; original fixture provenance is separate")
+    else:
+        original = result("6 widened Bareiss fixture replay", "original fixture not shipped",
+                          "927:927 historical cases", "—", NOT_RUNNABLE,
+                          "the fresh generated checks are not the original widened fixture")
+    b, c = census_b(), census_c()
+    old_ok = b[:2] == (304, 304) and c == (102, 102)
+    bundled = result("7 bundled modular determinant cases",
+                     f"{b[0]}:{b[1]} at n=8; {c[0]}:{c[1]} at n=16",
+                     "304:304 and 102:102", "0:1" if old_ok else "1:1",
+                     PASS if old_ok else FAIL, "modular lane compared with exact Bareiss")
+    fresh = [counted(f"{i} {name}", (good, total), (n, n),
+                     "seed 20261221; modular vs Bareiss vs rational elimination", witness)
+             for (i, n), (name, good, total, witness) in
+             zip(((40, 309), (41, 309), (42, 309), (43, 927)), run_census(), strict=True)]
+    return [original, bundled, *fresh]
 
 
 if __name__ == "__main__":

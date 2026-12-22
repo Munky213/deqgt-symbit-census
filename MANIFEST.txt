@@ -42,6 +42,7 @@ framework_corrected/fixed_face_check.py
 framework_corrected/fixed_python_reference.py
 framework_corrected/mad_reconstruction_attempt.py
 framework_corrected/modular_bareiss.py
+framework_corrected/reviewer_modular_census.py
 framework_corrected/test_modular_bareiss.py
 gnomon/desk_execution.py
 gnomon/desk_execution_output.txt

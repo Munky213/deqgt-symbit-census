@@ -89,3 +89,21 @@ reason; the replaced line stands, struck by reference, never edited.
 The two-layer seal is taken over this ledger at each state Hans
 directs; the seal head of the state in which a line entered is part of
 that line's provenance from the next state onward.
+
+## Public modular evidence addendum — 2026-12-21
+
+The historical values and custody referents for seats 6 and 7 above
+remain unchanged. On a clean public checkout, seat 6 is optional and
+not runnable while its original input is unshipped. Seat 7 grades
+the bundled dimensions 8 and 16 separately (304 and 102 cases).
+The following new seats use a distinct seeded public cohort and do
+not certify the original 927-case fixture.
+
+| Seat | Fresh public instrument | Result | Boundary |
+|---|---|---|---|
+| 40 | Dense determinant comparison | 309:309 | modular, Bareiss, rational elimination |
+| 41 | Singular determinant comparison | 309:309 | duplicate-row prediction plus the three calculations |
+| 42 | Swapped-row determinant comparison | 309:309 | signed diagonal-product prediction plus the three calculations |
+| 43 | Wrong-result refusal | 927:927 | same cases as seats 40–42, deliberately wrong expected result |
+
+Replay: `python3 framework_corrected/reviewer_modular_census.py`.
