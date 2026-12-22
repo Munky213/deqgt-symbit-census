@@ -9,15 +9,15 @@ authors:
   - name: Hans Lee Simmons
     affiliation: 1
 affiliations:
-  - name: '[Author to confirm submission affiliation]'
+  - name: DEQGT
     index: 1
 date: 21 December 2026
 bibliography: paper.bib
 ---
 
 <!-- Draft date above. Set the date at submission. Add a verified
-     ORCID if the author wishes. Confirm the affiliation and human
-     validation statement before submitting. -->
+     ORCID if the author wishes. Confirm the human validation
+     statement before submitting. -->
 
 # Summary
 
