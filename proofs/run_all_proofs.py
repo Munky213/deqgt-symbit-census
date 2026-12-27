@@ -40,6 +40,7 @@ MODULES = [
     "seat_luo_shu",
     "seat_stubs",
     "seat_open_seats",
+    "seat_eclipse_1351",
 ]
 
 
