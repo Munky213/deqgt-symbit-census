@@ -47,3 +47,17 @@ These checks are software validation, not an
 assertion that the author has manually reviewed every new line. The earlier
 human-review statement above belongs to the historical release; review and
 approval of the final submission candidate are the author's responsibility.
+
+## Candidate kernel update — 2026-12-27
+
+Hans Lee Simmons specified the DEQGT/Symbit objectives, including geometry
+first, exact source-state recovery, bounded compactness, ethical self-
+conservation, and non-invasive participation. ChatGPT implemented the
+candidate geometric and equality-move modules, test harnesses, binary
+encoding, draft CI and draft paper/bibliography changes, executed the
+documented checks, and prepared a draft review branch at the author's
+request. This is AI-assisted code creation as well as validation and
+text preparation. Human review, final manuscript approval, licensing
+scope confirmation, version tagging and archive deposit remain open;
+permission to publish a draft pull request is not final scientific
+endorsement.
