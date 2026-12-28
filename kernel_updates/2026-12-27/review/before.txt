@@ -1,0 +1,29 @@
+F.FF
+======================================================================
+FAIL: test_legendre_limit (test_review.Review.test_legendre_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "kernel_updates/2026-12-27/test_review.py", line 31, in test_legendre_limit
+    self.assertRaises(Refusal, legendre_forward, ((2,),), (1 << 4095,))
+AssertionError: Refusal not raised by legendre_forward
+
+======================================================================
+FAIL: test_rotor_limit (test_review.Review.test_rotor_limit)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "kernel_updates/2026-12-27/test_review.py", line 36, in test_rotor_limit
+    self.assertRaises(Refusal, rotor_forward, state(1 << 4089), R, 5)
+AssertionError: Refusal not raised by rotor_forward
+
+======================================================================
+FAIL: test_witness (test_review.Review.test_witness)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "kernel_updates/2026-12-27/test_review.py", line 28, in test_witness
+    self.assertRaises(Refusal, undo, t, bad)
+AssertionError: Refusal not raised by undo
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.127s
+
+FAILED (failures=3)

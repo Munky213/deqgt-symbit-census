@@ -1,0 +1,30 @@
++ python -m unittest discover -s kernel_updates/2026-12-27
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 0.331s
+
+OK
++ python -O -m unittest discover -s kernel_updates/2026-12-27
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 0.317s
+
+OK
++ env -u PYTHONPATH ../venv/bin/python -m unittest discover -s kernel_updates/2026-12-27
+......................
+----------------------------------------------------------------------
+Ran 22 tests in 0.255s
+
+OK
++ python -m unittest discover -s native_harness/working/DEQGT_Symbit_Macro_Wrapper_v1/tests
+...................................................................
+----------------------------------------------------------------------
+Ran 67 tests in 14.544s
+
+OK
++ python -m unittest discover -s finite_assistant
+..................................
+----------------------------------------------------------------------
+Ran 34 tests in 0.005s
+
+OK
