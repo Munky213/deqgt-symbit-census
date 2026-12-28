@@ -139,7 +139,11 @@ def rotor_forward(source,r,d,*,compact=True):
         for c in raw:factor=gcd(factor,abs(c))
     t=GeometricState(source.metric,tuple(_exact(c,factor) for c in raw),
                      _exact(raw_d,factor),source.scale,source.frame,source.unit)
-    return t,RotorWitness(r,d,factor)
+    witness=RotorWitness(r,d,factor)
+    # Intermediate inverse products are bounded too. Refuse before emission.
+    if rotor_inverse(t,witness)!=source:
+        raise Refusal("ERR_INVERSE","rotor source mismatch")
+    return t,witness
 
 def rotor_inverse(t,w):
     A=Algebra(t.metric);checked_rotor(A,w.rotor,w.rotor_denominator)
@@ -302,7 +306,7 @@ def legendre_forward(A,v):
     if len(v)!=len(A):raise Refusal('ERR_MATRIX','conjugate input dimension')
     if not any(v):raise Refusal('ERR_ZERO_BOUNDARY','all-zero velocity route')
     w=LegendreWitness(A,bareiss_det(A))
-    return mat_vec(A,v),w
+    return tuple(_int(x) for x in mat_vec(A,v)),w
 
 def legendre_inverse(p,w):
     J=adjugate(w.mass);n=len(J)

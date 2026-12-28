@@ -1,0 +1,19 @@
++ python -O kernel_updates/2026-12-27/replay_saved.py ../verified
+adaptive 8192 : 8192 byte-identical source records
+dense 8192 : 8192 byte-identical source records
+Legendre 2048 : 2048 recovered from persisted conjugate records
+Sylvester 2048 : 2048 zero residual
++ python -O kernel_updates/2026-12-27/energy_check.py ../verified
+2048 : 2048 exact quadratic Legendre identities; source denominator retained
++ cp -r ../verified ../bad
++ echo '[]'
++ python -O kernel_updates/2026-12-27/replay_saved.py ../bad
+adaptive 8192 : 8192 byte-identical source records
+dense 8192 : 8192 byte-identical source records
+Legendre 2048 : 2048 recovered from persisted conjugate records
++ grep '^ValueError: Sylvester record count mismatch' ../bad1
+ValueError: Sylvester record count mismatch
++ :
++ python -O kernel_updates/2026-12-27/energy_check.py ../bad
++ grep '^ValueError: Legendre record count mismatch' ../bad2
+ValueError: Legendre record count mismatch

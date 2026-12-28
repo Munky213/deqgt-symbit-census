@@ -56,7 +56,7 @@ def undo(s,w):
     if w.kind=='restore':t,w2=restore(prior)
     elif w.kind=='balance':t,w2=balance(prior)
     else:
-        t=_shift(prior,w.move,1);w2=EquationWitness('completion',w.move)
+        t,w2,_=complete_square(prior)
     if t!=s or w2!=w:raise Refusal('ERR_EQUATION','inverse does not match declared move')
     return prior
 

@@ -1,0 +1,254 @@
+(b) ceiling census 8x8 at bound 255:1 — 304 cases (300 random + scaled Hadamard + diagonal + triangular + singular)
+    modular lane exact: 304:304
+    wrapped int128 seat exact: 303:304; wrong at case seats [300]
+    cases whose TRUE peak pre-division numerator passes 2**127: 1:304
+    channel counts: {3: 304}
+    certified numerator bound H(8)*H(6) at B=202: within 2**127 (bound : ceiling = 166622202678968486112586036892059828224 : 170141183460469231731687303715884105728)
+    certified numerator bound H(8)*H(6) at B=203: PAST 2**127 (bound : ceiling = 178549332074701050886039575246895939584 : 170141183460469231731687303715884105728)
+    certified numerator bound H(8)*H(6) at B=255: PAST 2**127 (bound : ceiling = 4348867993493353030682285400000000000000 : 170141183460469231731687303715884105728)
+(c) 16x16 census at bound 255:1 — 102 cases (100 random + scaled Hadamard + diagonal)
+    modular lane exact: 102:102
+    channel counts: {5: 101, 6: 1}
+    first case: channels 5:1, range carried P^2 = 2085924383239366769029299774557302301749917848480277224798858148730264636020204281978451874369, range required 4*H2 = 148966127668962559137623204316236210103103536162231780903774513446492971036443690781081600
+==============================================================================
+SYMBIT PROOF OBSERVABLE SYSTEM -- per-seat verdicts
+==============================================================================
+1 gnomon founding seat                               PASS
+    class: PUBLIC CORE
+    executed: desk_execution.py output 1787:1 bytes, byte-identical to the sealed output
+    expected: byte-identical to gnomon/desk_execution_output.txt
+    residual: 0:1
+    note: seal entry gnomon-symbit-bridge-2026-11-07, chain head 4d06881d…
+2 native macro-wrapper suite                         PASS
+    class: PUBLIC CORE
+    executed: 67:67 tests ran, OK
+    expected: 67:67 tests, OK
+    residual: 0:1
+    note: count history on the face: 46:46 struck, 62:62 executed, 67:67 after the 2026-12-21 preflight regression tests
+3 finite assistant suite                             PASS
+    class: PUBLIC CORE
+    executed: 34:34 tests ran in this tree, OK
+    expected: 34:34 executed in this tree (34:34 in the release record)
+    residual: 0:1
+    note: historical staging face 29:29 preserved on ledger seat 3; the executed count is asserted, not the struck expectation
+4 corrected Bareiss stress                           PASS
+    class: PUBLIC CORE
+    executed: 908 pass, 0 fail, 908 total
+    expected: 908 pass, 0 fail, 908 total
+    residual: 0:1
+    note: harness prints and exits zero regardless; the count is asserted here
+5 as-printed Bareiss seat (preserved)                PASS
+    class: PUBLIC CORE
+    executed: 829 pass, 79 fail, 908 total; sign-only 79 of 79
+    expected: 829 pass, 79 fail, 908 total; sign-only 79 of 79
+    residual: 0:1
+    note: the historical failure seat, reproduced whole; nothing erased
+6 widened Bareiss fixture replay                     NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: original fixture not shipped
+    expected: 927:927 historical cases
+    residual: —
+    note: the fresh generated checks are not the original widened fixture
+7 bundled modular determinant cases                  PASS
+    class: PUBLIC CORE
+    executed: 304:304 at n=8; 102:102 at n=16
+    expected: 304:304 and 102:102
+    residual: 0:1
+    note: modular lane compared with exact Bareiss
+40 dense                                             PASS
+    class: PUBLIC CORE
+    executed: 309:309
+    expected: 309:309
+    residual: 0:1
+    note: seed 20261221; modular vs Bareiss vs rational elimination
+41 singular                                          PASS
+    class: PUBLIC CORE
+    executed: 309:309
+    expected: 309:309
+    residual: 0:1
+    note: seed 20261221; modular vs Bareiss vs rational elimination
+42 row swap                                          PASS
+    class: PUBLIC CORE
+    executed: 309:309
+    expected: 309:309
+    residual: 0:1
+    note: seed 20261221; modular vs Bareiss vs rational elimination
+43 wrong determinant rejected                        PASS
+    class: PUBLIC CORE
+    executed: 927:927
+    expected: 927:927
+    residual: 0:1
+    note: seed 20261221; modular vs Bareiss vs rational elimination
+8 reversible automaton                               PASS
+    class: PUBLIC CORE
+    executed: 3:1 step forms bijective over 512:512 states, round trip exact; fixed points 64:512, 64:512, 8:512
+    expected: 512:512, all three forms, fixed points 64, 64, 8
+    residual: 0:1
+    note: harness discards its own booleans; the verdict is asserted here
+9 native ledgers                                     PASS
+    class: PUBLIC CORE
+    executed: native-d3.jsonl 102:102 head match; native-d7.jsonl 102:102 head match; native-d10.jsonl 102:102 head match; demo-ledger.jsonl 5:5 head match; total 311:311
+    expected: 102:102 x 3 ledgers, 5:5 demo, 311:311 total, chain heads matching
+    residual: 0:1
+    note: 311:311 fenced as the desk's internal tally (see ledger seat 9)
+10 delta-512 test vectors (canonical ARX)            PASS
+    class: PUBLIC CORE
+    executed: 4:4 vectors fold to their recorded digests and unfold 1:1; round constants match
+    expected: 4:4 vectors, residual 0:1, unfold 1:1
+    residual: 0:1
+    note: the SHA256-Feistel-40 seat is a different algorithm, unmerged (seat 11)
+12 merkle domain separation                          PASS
+    class: PUBLIC CORE
+    executed: repo rule: root([t1,t2,t3]) != root([t1,t2,t3,t3]) and the odd leaf's proof recomputes the root; RFC 6962 form: roots distinct
+    expected: the CVE-2012-2459 duplication collision dead under both rules
+    residual: 0:1
+    note: in the revised Bench 6 the killed pair stands at 92457829… / dae1c06c…
+11 SHA256-Feistel-40 fork (custody)                  NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: revised script absent at its desk seat
+    expected: revised script SHA-256 5899ab1c…
+    residual: —
+    note: custody seat stands on the author's desk only
+13 elemental identities                              PASS
+    class: PUBLIC CORE
+    executed: 118:118 PASS
+    expected: 118:118 PASS
+    residual: 0:1
+    note: formal bookkeeping only; physical validation NOT RUN
+14 reaction stoichiometries                          PASS
+    class: PUBLIC CORE
+    executed: 17:17 PASS
+    expected: 17:17 PASS
+    residual: 0:1
+    note: formal bookkeeping only; physical validation NOT RUN
+15 zero-drift CBOR manifest                          NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: verifier absent at its desk seat
+    expected: 6:6 seats, mismatch 0:1
+    residual: —
+    note: custody seat stands on the author's desk only
+16 lean theorem 1 (boris_cayley)                     NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: solved file absent at its desk seat
+    expected: compiles clean; axioms [propext]
+    residual: —
+    note: custody seat stands on the author's desk only
+17 lean theorem 2 (rotor 3 to 8)                     NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: solved file absent at its desk seat
+    expected: compiles clean; axioms none
+    residual: —
+    note: custody seat stands on the author's desk only
+18 lean theorem 3 (rotor 355 to 113)                 NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: solved file absent at its desk seat
+    expected: compiles clean; axioms none
+    residual: —
+    note: custody seat stands on the author's desk only
+19 lean theorem 4 (janus det)                        NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: solved file absent at its desk seat
+    expected: compiles clean; axioms none
+    residual: —
+    note: custody seat stands on the author's desk only
+20 lean theorem 5 (janus roundtrip)                  NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: solved file absent at its desk seat
+    expected: compiles clean; axioms [propext]
+    residual: —
+    note: custody seat stands on the author's desk only
+21 lean theorem 6 (hilbert6 bareiss det)             NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: solved file absent at its desk seat
+    expected: compiles clean; axioms none
+    residual: —
+    note: custody seat stands on the author's desk only
+22 franklin 8x8 square                               NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: execution scripts absent at their desk seat
+    expected: the counted seats of the Franklin benchmark
+    residual: —
+    note: custody seat stands on the author's desk only
+23 franklin 16x16 square                             NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: execution scripts absent at their desk seat
+    expected: the counted seats of the Franklin benchmark
+    residual: —
+    note: custody seat stands on the author's desk only
+25 anti-symplectic rotation                          NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: execution scripts absent at their desk seat
+    expected: the counted seats of the Franklin benchmark
+    residual: —
+    note: custody seat stands on the author's desk only
+24 luo shu rotational inverse                        NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: verifier absent at its desk seat
+    expected: 9:9 PASS; invariants 8:8; residual 0:1
+    residual: —
+    note: custody seat stands on the author's desk only
+26 chatgpt independent audit (observer stub)         NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: custody file absent at its desk seat
+    expected: audit bundle digest verified against its printed digest
+    residual: —
+    note: the auditor's execution is that house's; the desk's replay stands in the benchmark record (seal 520ec2d3…)
+27 chatgpt evidence package (observer stub)          NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: custody file absent at its desk seat
+    expected: evidence package digest verified
+    residual: —
+    note: census 34:1 seats at ledger seat 27; seal cf35151d…
+28 gemini full-audit agreements (observer stub)      NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: custody file absent at its desk seat
+    expected: review digest verified; agreements 10:1 STANDS in the record
+    residual: —
+    note: discrepancies stay in the audit record only (seal 1f52cd71…)
+29 iqm garnet hardware runs (observer stub)          NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: custody file absent at its desk seat
+    expected: run record digest verified
+    residual: —
+    note: custody seat stands on the author's desk only
+30 ibm alpha-omega run (observer stub)               NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: gate record absent at its desk seat
+    expected: gate record digest verified
+    residual: —
+    note: custody seat stands on the author's desk only
+31 joss eligibility line (dated seat)                PASS
+    class: PUBLIC CORE
+    executed: repository face carries the first-public date 2026-11-12
+    expected: first public 2026-11-12; six months complete 2027-05-12 (desk face) / 2027-05-13 (audit face), unmerged
+    residual: 0:1
+    note: the root-commit measurement stands in the audit benchmark record
+32 ci workflows                                      PASS
+    class: PUBLIC CORE
+    executed: workflows directory present: proofs.yml, geometric-kernel.yml
+    expected: as booked: NOT FOUND
+    residual: 0:1
+    note: the world changed; the ledger gains a correction line
+33 rfc 3161 live timestamp                           NOT RUNNABLE HERE
+    class: OPTIONAL EVIDENCE
+    executed: solved notary absent at its desk seat
+    expected: solved notary digest verified
+    residual: —
+    note: custody seat stands on the author's desk only
+34 rhind engine revision                             OPEN
+    class: PUBLIC CORE
+    executed: the engine file is NOT FOUND in desk custody, as booked
+    expected: as booked: NOT FOUND; patch instructions prepared
+    residual: —
+    note: no revision can be struck against an absent file
+35 eclipse timing and calendar offsets               PASS
+    class: PUBLIC CORE
+    executed: (18980, (220, 380, 604, 637, 637), -1034, 1063, 513, -90)
+    expected: (18980, (220, 380, 604, 637, 637), -1034, 1063, 513, -90)
+    residual: 0:1
+    note: Offsets, tolerance counts, min/max, median absolute, 07979 seconds. Offline regression only. See eclipse_1351 for catalog replay.
+class PUBLIC CORE: 20:1 seats | PASS 19:1 | FAIL 0:1 | NOT RUNNABLE HERE 0:1 | OPEN 1:1
+class OPTIONAL EVIDENCE: 19:1 seats | PASS 0:1 | FAIL 0:1 | NOT RUNNABLE HERE 19:1 | OPEN 0:1
+------------------------------------------------------------------------------
+seats observed: 39:1 | PASS 19:1 | FAIL 0:1 | NOT RUNNABLE HERE 19:1 | OPEN 1:1 | wall time 22:1 s
+SUITE VERDICT: PASS
