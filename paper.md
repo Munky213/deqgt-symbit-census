@@ -32,9 +32,8 @@ executing integer symplectic maps one seat at a time and reading, for
 each executed seat, the two quantities that decide whether the
 computation conserved what it claims to conserve — the symplectic
 residual of the map's Jacobian, read exactly, and the round trip of
-its inverse, run home exactly. Every value in the package is an
-integer or an exact ratio; no step leaves the integers, so no step
-rounds. The whole record is carried under a two-layer seal: a SHA-256
+its inverse, run home exactly. The exact core operates on integers and explicitly retained ratios;
+the legacy interface handles binary64 capture and export separately. The whole record is carried under a two-layer seal: a SHA-256
 append-only chain that proves order, and a Delta-512 reversible fold
 that proves the sealed state can be unfolded back to itself. The
 package is written in Python 3 against the standard library only —
@@ -64,7 +63,7 @@ an append-only record that a second party can verify without trusting
 the first. The package's supporting instruments serve the same need
 at the boundary where exact work meets float systems: the macro
 wrapper captures binary64 values exactly as the integer ratios they
-are, prices what a float pipeline erases against the Landauer floor,
+are, records representation residuals and theoretical Landauer-bound comparisons, not measured hardware dissipation,
 and refuses — by counted, testable refusal — the inputs it cannot
 carry without loss. The target audience is researchers in geometric
 integration, exact computation, and reversible computing who need
@@ -96,13 +95,24 @@ this narrowed form; it was narrowed by review against the prior
 record before release, and the narrowing is part of the deposited
 record.
 
+The candidate geometric extension builds on Grassmann, Clifford and
+Hestenes [@grassmann1844; @clifford1878; @hestenes1966]. Existing
+packages include the numerical Clifford library [@clifford_python],
+symbolic GAlgebra [@galgebra_python], and FLINT exact matrix and rational
+arithmetic [@python_flint]. Symbit targets source-representation
+recovery, admission, and independently replayable per-record evidence,
+not replacement of their wider algebra systems or faster arithmetic.
+Al-Khwārizmī’s restoration, balancing and geometric completion provide a
+historical anchor for an explicit equality-move ledger [@alkhwarizmi_mactutor].
+These comparisons do not establish exclusive priority.
+
 # Software design
 
-The design follows one rule: no step leaves the integers. Ratios are
+The exact core follows one rule: preserve the integer relationship, with explicitly checked integer cancellations. Ratios are
 carried as exact numerator–denominator pairs, determinants are
 computed by fraction-free Bareiss elimination [@bareiss1968] under
 Sylvester's identity [@sylvester1851] so every division is exact, and a transformation is admitted
-only through the gate order — it must stand in $SL(n, \mathbb{Z})$,
+for the strict symplectic census only through the gate order — the map must stand in $SL(n, \mathbb{Z})$,
 its laws must meet at the resultant, its determinant must be exact,
 its Omega residual must read 0:1, and its inverse must run home at
 0:1. A claim that stops at an earlier gate is treated as dress, not
@@ -119,7 +129,14 @@ to advance trajectories fastest but to make conservation claims that
 remain true when a stranger re-executes them. Portability is the
 second design constraint: Python standard library only, no package
 index installs, no network at run time, so the census can be
-replicated on any machine that runs Python 3.
+replicated on a compatible Python runtime. The additive candidate
+uses orthogonal-basis multivectors and a normalized rotor, retaining
+the original denominator through an explicit common-factor witness.
+A compact, deterministic wire format selects sparse or dense
+coefficients and seals both source and transfer digests. These
+rotor/metric identities are checked separately from canonical
+symplectic admission. A bounded quadratic Legendre bridge reuses the
+existing Bareiss determinant, with exact adjugate inverse checks.
 
 # Research impact statement
 
@@ -134,7 +151,15 @@ with byte-identical outputs at every reproduced seat, and the
 repository carries a full replication route: a contribution standard
 that requires execution rather than trust, and a replication-report
 issue template that walks a replicator through the gate order seat by
-seat. The Finite Assistant, staged in this repository for this
+seat. On the proposed 27 December kernel update, 8,192 synthetic records
+were recovered byte for byte from both persisted encoding variants.
+The matched dense unreduced stream used 12,082,968 bits and the adaptive
+stream used 11,026,328 bits, including transfer seals and chain framing.
+The optional FLINT cross-check agreed on 4,096 determinants and 2,048
+conjugate-state inverses. An additional equality-move census recovered 10,240 source equations
+from persisted restoration, balancing and completion witnesses. These are
+internal reproducible benchmarks,
+not external adoption or hardware energy measurements. The Finite Assistant, staged in this repository for this
 submission, extends the same discipline to a physical seat — a
 vanadium-dioxide hysteresis loop as a counted state machine and a
 demon cost ledger whose balance residual reads 0:1 — giving the
@@ -152,8 +177,13 @@ Gemini, and Muse — were used under his direction as students and
 scribes: executing his harnesses, checking his records (never merely
 confirming them), drafting text at his dictation and direction, and
 assembling the release package from his sealed record at his order.
-Every result in the package was reviewed and is asserted by the
-author. The repository carries this disclosure in full as
+The historical package disclosure records the author review of the earlier
+release. In this unapproved update candidate ChatGPT also implemented
+the bounded kernel extension, tests, compact encoding, CI workflow and
+this draft text under the author’s design direction. Correctness was
+checked by independent integer reference computations, regression tests,
+persisted replays and optional FLINT comparisons. Human approval of
+this candidate and this disclosure remains pending. The repository carries this disclosure in full as
 `AI_DISCLOSURE.md`, including the corrections the checking seat made
 to the census dossier before release and how each was verified
 against the primary record before it was accepted.

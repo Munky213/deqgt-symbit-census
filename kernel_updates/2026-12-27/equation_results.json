@@ -1,0 +1,11 @@
+{
+  "seed": 20261227,
+  "counts": {
+    "restore": 4096,
+    "balance": 4096,
+    "completion": 2048
+  },
+  "persisted_source_inverse": 10240,
+  "source_sha256": "a752b305328067a1d62520ef37bd1ca4674fa318f486eeaf66ea715b48174055",
+  "historical_example_root": 3
+}

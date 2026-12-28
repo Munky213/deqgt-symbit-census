@@ -1,0 +1,39 @@
+name: Symbit geometric kernel candidate checks
+on:
+  push:
+    paths:
+      - 'native_harness/working/DEQGT_Symbit_Macro_Wrapper_v1/**'
+      - 'kernel_updates/**'
+      - '.github/workflows/geometric-kernel.yml'
+  pull_request:
+    paths:
+      - 'native_harness/working/DEQGT_Symbit_Macro_Wrapper_v1/**'
+      - 'kernel_updates/**'
+      - '.github/workflows/geometric-kernel.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  geometry:
+    runs-on: ubuntu-latest
+    env:
+      PYTHONPATH: native_harness/working/DEQGT_Symbit_Macro_Wrapper_v1
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Extension unit tests
+        run: python -m unittest discover -s kernel_updates/2026-12-27 -p 'test_*.py' -v
+      - name: Deterministic independent oracle census
+        run: python kernel_updates/2026-12-27/benchmark.py --out "$RUNNER_TEMP/geometric-census"
+      - name: Reopen and verify stored evidence
+        run: |
+          python kernel_updates/2026-12-27/replay_saved.py "$RUNNER_TEMP/geometric-census"
+          python kernel_updates/2026-12-27/energy_check.py "$RUNNER_TEMP/geometric-census"
+          python kernel_updates/2026-12-27/equation_benchmark.py "$RUNNER_TEMP/geometric-census"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: geometric-census-${{ github.run_id }}
+          path: ${{ runner.temp }}/geometric-census

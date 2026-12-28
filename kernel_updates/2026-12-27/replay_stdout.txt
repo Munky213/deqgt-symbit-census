@@ -1,0 +1,4 @@
+adaptive 8192 : 8192 byte-identical source records
+dense 8192 : 8192 byte-identical source records
+Legendre 2048 : 2048 recovered from persisted conjugate records
+Sylvester 2048 : 2048 zero residual
