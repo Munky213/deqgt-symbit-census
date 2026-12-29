@@ -1,0 +1,6 @@
+gps_time_ns_ticks {'exact_values': 1000001, 'distinct_binary64': 4195, 'merged': 995806}
+ntp_fraction_counts {'exact_values': 4194304, 'distinct_binary64': 2049, 'merged': 4192255}
+position_picodegree_grid {'exact_values': 1000001, 'distinct_binary64': 1000001, 'merged': 0}
+position_femtodegree_grid {'exact_values': 1000001, 'distinct_binary64': 140738, 'merged': 859263}
+nmea_grid_float_excursion {'exact_values': 600001, 'moved_off_exact_seat': 599936}
+reproducible_on_rerun True
