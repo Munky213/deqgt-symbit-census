@@ -9,21 +9,21 @@ abstract: >-
 authors:
   - family-names: "Simmons"
     given-names: "Hans Lee"
-license: Apache-2.0
+license: CC-BY-4.0
 date-released: 2026-11-12
 identifiers:
-  - type: doi
-    value: "10.5281/zenodo.24122440"
-    description: "The census-priority claim dossier deposit (this version)"
-  - type: doi
-    value: "10.5281/zenodo.24122439"
-    description: "The census-priority claim dossier deposit (concept DOI, all versions)"
   - type: doi
     value: "10.5281/zenodo.24841424"
     description: "The software archive deposit of this repository's JOSS submission state (this version)"
   - type: doi
     value: "10.5281/zenodo.24841423"
     description: "The software archive deposit (concept DOI, all versions)"
+  - type: doi
+    value: "10.5281/zenodo.24122440"
+    description: "The census-priority claim dossier deposit (this version)"
+  - type: doi
+    value: "10.5281/zenodo.24122439"
+    description: "The census-priority claim dossier deposit (concept DOI, all versions)"
 repository-code: "https://github.com/Munky213/deqgt-symbit-census"
 keywords:
   - exact integer arithmetic

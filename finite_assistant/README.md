@@ -2,7 +2,7 @@
 
 **Author: Hans Lee Simmons** (Plano, Texas). Staged 2026-11-21 for the
 SYMBIT census repository, as a module of the JOSS submission the author
-will make from this repository. Licence: Apache License 2.0 (the
+will make from this repository. Licence: CC-BY-4.0 (the
 repository's `LICENSE`).
 
 ## The toolkit record, first

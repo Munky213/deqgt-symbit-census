@@ -3,7 +3,7 @@
 ## Where Did Your Denominators Go?
 
 **Author: Hans Lee Simmons** (Plano, Texas). Released 2026-11-12, open,
-in his name, at no price. Licence: Apache License 2.0 (`LICENSE`).
+in his name, at no price. Licence: CC-BY-4.0 (`LICENSE`).
 
 This repository is the runnable code of the DEQGT Symbit census:
 integer symplectic maps executed one seat at a time, each seat's
@@ -151,7 +151,7 @@ computed by `merkle_root.py`, excluding `README.md` and
 `RELEASE_RUN.md` (the two files that print the anchor — a file cannot
 hash its own printed hash):
 
-**`89cf66dd720fdddcb0796cd32d125460dbc6a6aeef97e3ccecb7d571b2413ba0`**
+**`24d84e0eee46b1f675185a9cea125b95a23dab54b97b4fde2047ae8f9514b437`**
 
 Restated 2026-11-27: the root printed at release did not reproduce
 from the pushed set by the rule above. The root printed here is
@@ -233,6 +233,60 @@ root it supersedes,
 remains the anchor of the set as it stood at the
 preparation-status correction, and reproduces from that set still.
 
+Restated again 2026-12-31, at the publication alignment fix: an
+outside reconciliation audit (ChatGPT Codex, December 31, 2026),
+graded by the desk against the live repository before correction,
+found the publication surfaces out of agreement with the record
+the root licence correction of 2026-12-30 (commit 47a64337) had
+already established. This motion reconciles them: the licence
+declarations in `CITATION.cff`, this README, the nested package's
+`pyproject.toml`, and `finite_assistant/README.md` now read
+CC-BY-4.0, the root licence; the software citation in
+`CITATION.cff`, this README, and `paper.bib` now names the
+software archive deposit, DOI 10.5281/zenodo.24841424 (concept
+DOI 10.5281/zenodo.24841423), the census-priority claim dossier
+standing at its own seat, DOI 10.5281/zenodo.24122440, unedited;
+the proof runners' expected counts are restated to the counts
+executed from the pushed files — the native package suite at
+62:62 (`proofs/seat_native_suite.py`) and the Finite Assistant
+suite at 34:34 (`proofs/seat_finite_assistant.py`) — the runners'
+historical constants, 46 and 29, having not followed the suites'
+growth; `MANIFEST.txt` is completed to the repository's whole
+file population, 116:1 entries, adding the twenty-nine paths the
+earlier manifest had not carried (the four nested runtime modules
+`guardrail.py`, `epsilon.py`, `float_kernel.py`, `geometry.py`,
+the proofs directory, `PROOFS_README.md`, `PROOF_LEDGER.md`,
+`benchmark_handoff/`, the 2026-12-28 NIST/MTC exhibit, `LICENSE`,
+and `MANIFEST.txt` itself); the nested package's
+`MANIFEST.sha256` entry for `pyproject.toml` is re-struck from
+the corrected file, restoring its verification to 29:29; and the
+eleven-seat expansion of the zero-drift CBOR manifest is
+registered beside the six-seat original in `proofs/seat_cbor.py`
+(11:11 seats, payload 5133:1 bytes, byte mismatch 0:1, forward
+SHA-256
+`dd87c6d3c0f831dbb626c089dec287f08b4aec55746f0efeeaf7aa70b3c9afd4`),
+fresh-executed by the auditing house and carried as a registered
+custody seat, unmerged. One entry stands unreconciled by design:
+`native_harness/SHA256SUMS.txt` carries the SHA-256 of the
+original input archive `input/DEQGT_Symbit_Macro_Wrapper_v1.zip`,
+a file absent from this repository (its contents ride extracted,
+above); the entry stands as the record of the absent original,
+and no checksum is invented for a file that is not here — that
+manifest verifies at 16:17 with the absence named. The root
+above is recomputed over the corrected set, stated explicitly:
+every file in the repository except `README.md` and
+`RELEASE_RUN.md`, in sorted order — 114:1 files under the rule.
+The root it supersedes,
+`89cf66dd720fdddcb0796cd32d125460dbc6a6aeef97e3ccecb7d571b2413ba0`,
+remains the anchor of the set as it stood at the software
+archive, and reproduces from that set still. The auditing
+house's recomputation over the enlarged pre-fix set,
+`dead67482e5d4d1cdffba2830ec2a9be402454213a9eb4fae0a8c07768e36ef6`,
+and its same-population root over the earlier 91:1-file set with
+the corrected licence,
+`0f0c5986af025fdcebf4c1e43f5bda3bc4e0730e038089dbf4fd503ebc80df57`,
+stand in its report of December 31, 2026, at its own seat.
+
 The root proves set membership of retained bytes at that state; it
 does not prove the set is whole (completeness is counted separately),
 and it does not replace the append-only chain, which proves order.
@@ -246,7 +300,10 @@ rides in machine-readable form in `CITATION.cff`):
 
 > Hans Lee Simmons. *SYMBIT — True Jacobian, Omega Reversible:
 > Integer Symplectic Conservation, with the Legacy Macro Wrapper.*
-> Zenodo, 2026-11-12. DOI: 10.5281/zenodo.24122440
-> (concept DOI: 10.5281/zenodo.24122439).
+> Zenodo, 2026-11-12. DOI: 10.5281/zenodo.24841424
+> (concept DOI: 10.5281/zenodo.24841423).
 > Code: https://github.com/Munky213/deqgt-symbit-census
-> Licence: Apache License 2.0.
+> Licence: CC-BY-4.0.
+
+The census-priority claim dossier stands at its own seat:
+DOI 10.5281/zenodo.24122440 (concept DOI 10.5281/zenodo.24122439).

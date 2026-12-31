@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Ledger seat 2 -- the native macro-wrapper suite, 46:46.
+"""Ledger seat 2 -- the native macro-wrapper suite, 62:62.
 
 Runs the package's own unittest suite and asserts on the parsed
-verdict (Ran 46 tests / OK). The suite's own exit code is not the
+verdict (Ran 62 tests / OK). The suite's own exit code is not the
 evidence; the parsed count is, and this runner asserts it.
 """
 import re
@@ -22,11 +22,11 @@ def run():
         cwd=WRAPPER, timeout=600)
     m = re.search(r"Ran (\d+) tests", out)
     ran = int(m.group(1)) if m else 0
-    ok = code == 0 and ran == 46 and "\nOK" in out
+    ok = code == 0 and ran == 62 and "\nOK" in out
     return [result(
         "2 native macro-wrapper suite",
-        "%d:46 tests ran, %s" % (ran, "OK" if "\nOK" in out else "not OK"),
-        "46:46 tests, OK",
+        "%d:62 tests ran, %s" % (ran, "OK" if "\nOK" in out else "not OK"),
+        "62:62 tests, OK",
         "0:1" if ok else "1:1",
         PASS if ok else FAIL,
     )]
