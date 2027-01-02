@@ -1,0 +1,27 @@
+test_altered_sentence_checksum_disagrees (test_gps_network_exact.TestChecksumSeat.test_altered_sentence_checksum_disagrees) ... ok
+test_gga_checksum_is_the_sentences_own_count (test_gps_network_exact.TestChecksumSeat.test_gga_checksum_is_the_sentences_own_count) ... ok
+test_rmc_checksum_agrees (test_gps_network_exact.TestChecksumSeat.test_rmc_checksum_agrees) ... ok
+test_inverse_names_residual_off_grid (test_gps_network_exact.TestCoordinateSeat.test_inverse_names_residual_off_grid) ... ok
+test_inverse_rebuilds_the_field (test_gps_network_exact.TestCoordinateSeat.test_inverse_rebuilds_the_field) ... ok
+test_latitude_ratio_exact (test_gps_network_exact.TestCoordinateSeat.test_latitude_ratio_exact) ... ok
+test_longitude_ratio_exact (test_gps_network_exact.TestCoordinateSeat.test_longitude_ratio_exact) ... ok
+test_southern_and_western_signs (test_gps_network_exact.TestCoordinateSeat.test_southern_and_western_signs) ... ok
+test_canonical_reduction (test_gps_network_exact.TestExactPair.test_canonical_reduction) ... ok
+test_parse_and_format (test_gps_network_exact.TestExactPair.test_parse_and_format) ... ok
+test_every_intake_refuses_float_by_name (test_gps_network_exact.TestFloatRefusal.test_every_intake_refuses_float_by_name) ... ok
+test_census_reproducible_on_rerun (test_gps_network_exact.TestMergeCensusSeat.test_census_reproducible_on_rerun) ... ok
+test_nanosecond_ticks_merge_at_gps_time_magnitude (test_gps_network_exact.TestMergeCensusSeat.test_nanosecond_ticks_merge_at_gps_time_magnitude) ... ok
+test_era_is_carried_as_a_count (test_gps_network_exact.TestNtpSeat.test_era_is_carried_as_a_count) ... ok
+test_field_bounds_enforced (test_gps_network_exact.TestNtpSeat.test_field_bounds_enforced) ... ok
+test_finer_tail_refused_with_residual_named (test_gps_network_exact.TestNtpSeat.test_finer_tail_refused_with_residual_named) ... ok
+test_round_trips_at_residual_zero (test_gps_network_exact.TestNtpSeat.test_round_trips_at_residual_zero) ... ok
+test_gga_round_trip_residual_zero (test_gps_network_exact.TestRoundTrip.test_gga_round_trip_residual_zero) ... ok
+test_plano_seat_round_trip (test_gps_network_exact.TestRoundTrip.test_plano_seat_round_trip) ... ok
+test_rmc_round_trip_residual_zero (test_gps_network_exact.TestRoundTrip.test_rmc_round_trip_residual_zero) ... ok
+test_serial_distance_across_the_wrap (test_gps_network_exact.TestTcpSeat.test_serial_distance_across_the_wrap) ... ok
+test_wraparound_counted_exactly (test_gps_network_exact.TestTcpSeat.test_wraparound_counted_exactly) ... ok
+
+----------------------------------------------------------------------
+Ran 22 tests in 0.145s
+
+OK
