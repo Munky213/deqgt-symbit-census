@@ -75,3 +75,12 @@ reason; the replaced line stands, struck by reference, never edited.
 The two-layer seal is taken over this ledger at each state Hans
 directs; the seal head of the state in which a line entered is part of
 that line's provenance from the next state onward.
+
+## 2026-12-27 — supplemental integer recovery example
+
+| # | Seat (claim) | Instrument | Executed count | Residual | Seal head / source | Class | Status |
+|---|---|---|---|---|---|---|---|
+| 35 | Recover the within-round calendar offset and test the archived eclipse timing differences | [runner](proofs/seat_eclipse_1351.py) and [source replay](proofs/eclipse_1351/README.md) | 18980:18980 offsets recovered, 637:637 within 3600 s, 3:4 essay dates agree | 0:1 regression discrepancies. Event 07979 nominal −90 s, catalog minus essay −3 days | [2026-12-27 replay](proofs/eclipse_1351/replay.txt), derived pairs SHA-256 `0c1e48ebe251f44d9d7b74384ddec4fe977cd26f5f352cd114c0feee125f8a78` | [D] | PERFECTING |
+
+Updated census including this addition: 35:1 lines — STANDS 25:1 · PERFECTING 6:1 · OPEN 4:1.
+The earlier census records seats 1–34. Entry 35 awaits external replication and print-source review. No new two-layer seal or symplectic census result is claimed.
